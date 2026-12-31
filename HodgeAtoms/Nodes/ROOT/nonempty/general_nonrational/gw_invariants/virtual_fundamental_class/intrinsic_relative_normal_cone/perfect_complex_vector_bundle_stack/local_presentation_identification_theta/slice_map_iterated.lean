@@ -1,0 +1,4 @@
+module
+
+public meta import HodgeAtoms.Blueprint.Attr
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.intrinsic_relative_normal_cone.perfect_complex_vector_bundle_stack.local_presentation_identification_theta.slice_transition_morphisms.api

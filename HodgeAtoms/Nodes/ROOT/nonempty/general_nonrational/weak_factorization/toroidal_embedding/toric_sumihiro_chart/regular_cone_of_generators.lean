@@ -1,0 +1,176 @@
+module
+
+public meta import HodgeAtoms.Blueprint.Attr
+public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Basic
+public import TauCeti.Geometry.Toric.Algebraic.Regular
+import Mathlib.Algebra.Module.Submodule.Union
+import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import TauCeti.Geometry.Toric.Algebraic.Cone.Finiteness
+import TauCeti.Geometry.Toric.Algebraic.Ray.Face
+
+public section
+
+open TauCeti.Toric
+
+namespace HodgeAtoms
+
+/-- A family of at most `finrank ℤ M` elements which generates the finitely generated free abelian
+group `M` is a basis. -/
+private theorem exists_basis_of_span_of_card_le {M K : Type*} [AddCommGroup M] [Module.Free ℤ M]
+    [Module.Finite ℤ M] [Fintype K] (f : K → M) (hf : ⊤ ≤ Submodule.span ℤ (Set.range f))
+    (hcard : Fintype.card K ≤ Module.finrank ℤ M) :
+    ∃ c : Module.Basis K ℤ M, ⇑c = f := by
+  have h1 : (Set.range f).finrank ℤ ≤ Fintype.card K := finrank_range_le_card f
+  have h2 : (Set.range f).finrank ℤ = Module.finrank ℤ M := by
+    rw [Set.finrank, top_le_iff.mp hf, finrank_top]
+  exact ⟨basisOfTopLeSpanOfCardEqFinrank f hf (le_antisymm hcard (h2 ▸ h1)),
+    coe_basisOfTopLeSpanOfCardEqFinrank f hf _⟩
+
+/-- Every basis of the group of the characters of a lattice is dual to a basis of the lattice. -/
+private theorem exists_basis_of_basis_dual {N K : Type*} [AddCommGroup N] [Module.Free ℤ N]
+    [Module.Finite ℤ N] [Finite K] (c : Module.Basis K ℤ (N →+ ℤ)) :
+    ∃ b : Module.Basis K ℤ N, (∀ (m : N →+ ℤ) (k : K), m (b k) = c.repr m k) ∧
+      ∀ (n : N) (k : K), b.repr n k = c k n := by
+  classical
+  let c' : Module.Basis K ℤ (Module.Dual ℤ N) := c.map (addMonoidHomLequivInt (A := N) (B := ℤ) ℤ)
+  let b : Module.Basis K ℤ N := c'.dualBasis.map (Module.evalEquiv ℤ N).symm
+  have hb : ∀ (m : N →+ ℤ) (k : K), m (b k) = c.repr m k := by
+    intro m k
+    have h1 : Module.evalEquiv ℤ N (b k) = c'.dualBasis k := by
+      simp [b]
+    have h2 := LinearMap.congr_fun h1 (addMonoidHomLequivInt (A := N) (B := ℤ) ℤ m)
+    rw [Module.Basis.dualBasis_apply] at h2
+    have h3 : c'.repr (addMonoidHomLequivInt (A := N) (B := ℤ) ℤ m) k = c.repr m k := by
+      simp only [c', Module.Basis.map_repr, LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply]
+    exact h2.trans h3
+  refine ⟨b, hb, fun n k => ?_⟩
+  have h4 : b.coord k = addMonoidHomLequivInt (A := N) (B := ℤ) ℤ (c k) := by
+    refine b.ext fun j => ?_
+    refine Eq.trans ?_ (hb (c k) j).symm
+    rw [Module.Basis.coord_apply, Module.Basis.repr_self, Module.Basis.repr_self,
+      Finsupp.single_apply, Finsupp.single_apply]
+    exact if_congr eq_comm rfl rfl
+  exact LinearMap.congr_fun h4 n
+
+/-- Let `c` be a basis of the characters of a lattice and `A` a set of indices, such that the
+members of `c` lie in the dual semigroup of a toric cone, those outside `A` together with their
+inverses, and such that every character in the dual semigroup has nonnegative coordinates in `A`.
+Then the cone is regular. -/
+private theorem isRegularCone_of_basis_dual {N V K : Type*} [AddCommGroup N] [AddCommGroup V]
+    [Module ℝ V] {i : N →+ V} (hi : IsIntegralLattice i) {σ : PointedCone ℝ V}
+    (hσ : IsToricCone i σ) [Finite K] (c : Module.Basis K ℤ (N →+ ℤ)) (A : Set K)
+    (hc : ∀ k, c k ∈ dualSemigroup hi σ) (hc' : ∀ k ∉ A, -c k ∈ dualSemigroup hi σ)
+    (hA : ∀ m ∈ dualSemigroup hi σ, ∀ k ∈ A, 0 ≤ c.repr m k) : IsRegularCone i σ := by
+  classical
+  have := hi.free
+  have := hi.finite
+  have := Fintype.ofFinite K
+  obtain ⟨b, hb, hb'⟩ := exists_basis_of_basis_dual c
+  have hmem := hσ.rational.mem_iff_forall_dualSemigroup_nonneg hi
+  have hσA : σ = PointedCone.hull ℝ (i '' (b '' A)) := by
+    apply le_antisymm
+    · obtain ⟨gens, hgens⟩ := isLatticeRational_iff.mp hσ.rational
+      rw [hgens]
+      refine Submodule.span_le.mpr ?_
+      rintro _ ⟨n, hn, rfl⟩
+      have hnσ : i n ∈ σ := by
+        rw [hgens]
+        exact PointedCone.subset_hull ⟨n, hn, rfl⟩
+      have hpos := (hmem n).mp hnσ
+      have hsum : i n = ∑ k, ((c k n : ℤ) : ℝ) • i (b k) := by
+        conv_lhs => rw [← b.sum_repr n]
+        rw [map_sum]
+        refine Finset.sum_congr rfl fun k _ => ?_
+        rw [map_zsmul, hb', Int.cast_smul_eq_zsmul]
+      show i n ∈ PointedCone.hull ℝ (i '' (b '' A))
+      rw [hsum]
+      refine sum_mem fun k _ => ?_
+      by_cases hk : k ∈ A
+      · exact PointedCone.smul_mem _ (Int.cast_nonneg (hpos _ (hc k)))
+          (PointedCone.subset_hull ⟨b k, ⟨k, hk, rfl⟩, rfl⟩)
+      · have h1 : 0 ≤ c k n := hpos _ (hc k)
+        have h2 : 0 ≤ -c k n := hpos _ (hc' k hk)
+        have h3 : c k n = 0 := by omega
+        rw [h3, Int.cast_zero, zero_smul]
+        exact zero_mem _
+    · refine Submodule.span_le.mpr ?_
+      rintro _ ⟨_, ⟨k, hk, rfl⟩, rfl⟩
+      refine (hmem (b k)).mpr fun m hm => ?_
+      rw [hb]
+      exact hA m hm k hk
+  rw [hσA]
+  exact isRegularCone_hull_image_basis hi b A
+
+/-- Let `σ` be a toric cone, `S` its dual semigroup and `U` the group of the units of `S`. If `S` is
+generated by `U` and a finite family `r`, if `S` generates the group of all characters, and if
+the number of the members of `r` is at most the difference of the ranks of the group of all
+characters and of `U`, then `σ` is regular. -/
+theorem isRegularCone_of_card_le {N V R : Type*} [AddCommGroup N] [AddCommGroup V]
+    [Module ℝ V] {i : N →+ V} (hi : IsIntegralLattice i) {σ : PointedCone ℝ V}
+    (hσ : IsToricCone i σ) (U : AddSubgroup (N →+ ℤ))
+    (hU : ∀ m, m ∈ U ↔ m ∈ dualSemigroup hi σ ∧ -m ∈ dualSemigroup hi σ)
+    (hSgen : AddSubgroup.closure (dualSemigroup hi σ : Set (N →+ ℤ)) = ⊤)
+    [Fintype R] (r : R → (N →+ ℤ)) (hr : ∀ a, r a ∈ dualSemigroup hi σ)
+    (hgen : ∀ s ∈ dualSemigroup hi σ, ∃ u ∈ U, ∃ c : R → ℕ, s = u + ∑ a, c a • r a)
+    (hcard : Fintype.card R + Module.finrank ℤ U ≤ Module.finrank ℤ (N →+ ℤ)) :
+    IsRegularCone i σ := by
+  classical
+  have := hi.free
+  have := hi.finite
+  have hfree : Module.Free ℤ (N →+ ℤ) :=
+    Module.Free.of_equiv (addMonoidHomLequivInt (A := N) (B := ℤ) ℤ).symm
+  have hfin : Module.Finite ℤ (N →+ ℤ) :=
+    Module.Finite.equiv (addMonoidHomLequivInt (A := N) (B := ℤ) ℤ).symm
+  have hUfree : Module.Free ℤ U := inferInstanceAs (Module.Free ℤ (AddSubgroup.toIntSubmodule U))
+  have hUfin : Module.Finite ℤ U :=
+    inferInstanceAs (Module.Finite ℤ (AddSubgroup.toIntSubmodule U))
+  let bU := Module.finBasis ℤ U
+  let f : R ⊕ Fin (Module.finrank ℤ U) → (N →+ ℤ) := Sum.elim r (fun k => (bU k : N →+ ℤ))
+  have hUspan : ∀ (u : N →+ ℤ) (hu : u ∈ U), u = ∑ k, bU.repr ⟨u, hu⟩ k • (bU k : N →+ ℤ) := by
+    intro u hu
+    have h1 := congrArg (U.subtype) (bU.sum_repr ⟨u, hu⟩)
+    rw [map_sum] at h1
+    refine Eq.trans h1.symm (Finset.sum_congr rfl fun k _ => ?_)
+    exact map_zsmul U.subtype _ _
+  have hfmem : ∀ x, f x ∈ Submodule.span ℤ (Set.range f) := fun x => Submodule.subset_span ⟨x, rfl⟩
+  have hspan : ⊤ ≤ Submodule.span ℤ (Set.range f) := by
+    have hle : (dualSemigroup hi σ : Set (N →+ ℤ)) ⊆
+        (Submodule.span ℤ (Set.range f)).toAddSubgroup := by
+      intro s hs
+      obtain ⟨u, hu, n, rfl⟩ := hgen s hs
+      refine add_mem ?_ (sum_mem fun a _ => nsmul_mem (hfmem (Sum.inl a)) _)
+      rw [hUspan u hu]
+      exact sum_mem fun k _ => zsmul_mem (hfmem (Sum.inr k)) _
+    intro m _
+    have h1 : m ∈ AddSubgroup.closure (dualSemigroup hi σ : Set (N →+ ℤ)) := hSgen ▸ trivial
+    exact (AddSubgroup.closure_le _).mpr hle h1
+  obtain ⟨c, hc⟩ := exists_basis_of_span_of_card_le f hspan (by simpa using hcard)
+  have hcl : ∀ a, c (Sum.inl a) = r a := fun a => congrFun hc _
+  have hcr : ∀ k, c (Sum.inr k) = bU k := fun k => congrFun hc _
+  refine isRegularCone_of_basis_dual hi hσ c (Set.range Sum.inl) ?_ ?_ ?_
+  · rintro (a | k)
+    · exact hcl a ▸ hr a
+    · exact hcr k ▸ ((hU _).mp (bU k).2).1
+  · rintro (a | k) hk
+    · exact absurd ⟨a, rfl⟩ hk
+    · exact hcr k ▸ ((hU _).mp (bU k).2).2
+  · rintro m hm _ ⟨a, rfl⟩
+    obtain ⟨u, hu, n, rfl⟩ := hgen m hm
+    have h1 : c.repr u (Sum.inl a) = 0 := by
+      rw [hUspan u hu, map_sum, Finsupp.finsetSum_apply]
+      refine Finset.sum_eq_zero fun k _ => ?_
+      rw [← hcr k, map_zsmul, Module.Basis.repr_self]
+      simp
+    have h2 : c.repr (∑ a, n a • r a) (Sum.inl a) = n a := by
+      rw [map_sum, Finsupp.finsetSum_apply, Finset.sum_eq_single a]
+      · rw [← hcl a, map_nsmul, Module.Basis.repr_self]
+        simp
+      · intro a' _ ha'
+        rw [← hcl a', map_nsmul, Module.Basis.repr_self]
+        simp [ha']
+      · exact fun h => absurd (Finset.mem_univ a) h
+    rw [map_add, Finsupp.add_apply, h1, h2, zero_add]
+    exact Int.natCast_nonneg _
+
+end HodgeAtoms

@@ -1,0 +1,102 @@
+module
+
+public meta import HodgeAtoms.Blueprint.Attr
+import HodgeAtoms.Nodes.Concepts.RankCutPiece.api
+public import HodgeAtoms.Nodes.Concepts.RankCutPiece
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.weak_factorization.cobordism_factorization.chamber_weights.center_locus_of_weights
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.weak_factorization.cobordism_factorization.chamber_weights.fixed_point_self_limit
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.weak_factorization.cobordism_factorization.chamber_weights.closed_fixed_point_weight
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.weak_factorization.cobordism_factorization.chamber_weights.orbit_limit_weight
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.weak_factorization.cobordism_factorization.chamber_weights.boundary_limit_weight_bound
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.weak_factorization.cobordism_factorization.chamber_weights.occurring_character_weights
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.weak_factorization.cobordism_factorization.collapsibility_ranking.fixed_component_equiv
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.weak_factorization.cobordism_factorization.ranking_weight_compatibility.leaf3.fixed_component_character_weight
+
+@[expose] public noncomputable section
+
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open scoped MonObj
+
+namespace HodgeAtoms
+
+section
+
+variable {K : Type} [Field K] [IsAlgClosed K]
+
+local notation "𝐒" => Spec (CommRingCat.of K)
+local notation "𝐆" => Grp.X (TauCeti.SplitTorus.groupScheme K (Fin 1))
+
+/-- Let `χ` be a ranking equal to twice the fixed-component character weights and `A` an even
+attained rank. If a predicate on closed points of the cobordism holds exactly when `A` lies
+between twice two occurring weights, then it holds exactly on the closed points of the rank-cut
+piece at `A`. -/
+@[blueprint "center_locus_closed_points"]
+theorem centerLocus_closedPoints
+    {V : Scheme} (v : V ⟶ 𝐒)
+    [AlgebraicGeometry.IsIntegral V] [IsSeparated v] [LocallyOfFiniteType v] [QuasiCompact v]
+    (normal : ∀ x : V, IsIntegrallyClosed (V.presheaf.stalk x))
+    [ModObj 𝐆 (Over.mk v)]
+    {X₁ X₂ : Scheme} (x₁ : X₁ ⟶ 𝐒) (x₂ : X₂ ⟶ 𝐒)
+    [AlgebraicGeometry.IsIntegral X₁] [IsSeparated x₁] [LocallyOfFiniteType x₁] [QuasiCompact x₁]
+    [AlgebraicGeometry.IsIntegral X₂] [IsSeparated x₂] [LocallyOfFiniteType x₂] [QuasiCompact x₂]
+    (φ : X₁.PartialIso X₂) (hφ : φ.IsOver x₁ x₂)
+    (B : BirationalCobordism v normal x₁ x₂ φ hφ)
+    (data : CompactifiedCobordismNodeData v normal x₁ x₂ φ hφ B) :
+    let C := data.nativeCompactification
+    letI := C.actionX₂
+    letI : SheafOfModules.IsCoherent C.E := C.isCoherentE
+    letI : C.E.IsQuasicoherent := SheafOfModules.IsCoherent.isQuasicoherent C.E
+    let W := CharacterWeightDecomposition.ofLinearization x₂ C.E C.linearization
+      C.actionX₂_trivial
+    let occ : C.compactification.Xbar → Set ℤ := fun ξ =>
+      occurringCharacterWeights x₂ C.E C.linearization C.actionX₂_trivial W
+        (C.projectiveEmbedding.left ξ)
+    let rep : ∃ (F : Over 𝐒) (i : F ⟶ Over.mk v),
+        IsClosedImmersion i.left ∧
+        ∀ (T : Over 𝐒) (f : T ⟶ Over.mk v),
+          f ∈ (fixedPointFunctor 𝐆 (Over.mk v)).obj (Opposite.op T) ↔
+            ∃ g : T ⟶ F, g ≫ i = f := by
+      obtain ⟨F, i, hclosed, _, _, _, _, hpoints⟩ :=
+        @fixedPointFunctor_representable_algClosed K _ _ (Over.mk v) _
+          ‹IsSeparated v› ‹LocallyOfFiniteType v› ‹QuasiCompact v›
+      exact ⟨F, i, hclosed, fun T => (hpoints T).2⟩
+    let Z : Over 𝐒 := schemeFixedLocus 𝐆 (Over.mk v) rep
+    let w := fixedComponentCharacterWeight v normal x₁ x₂ φ hφ B data
+    let e := fixedComponentEquiv v rep
+    let L := (OrbitLimits.construction v normal).val.2.2.2.2.2.1
+    letI := ClosedPointAction.action v
+    ∀ (χ : collapsibilityRanking v normal x₁ x₂ φ hφ B)
+      (_ : ∀ z : Z.left, χ.toFun (e (ConnectedComponents.mk z)) = 2 * w z)
+      (A k : ℤ) (_ : A = 2 * k)
+      (ha : ∃ F : ConnectedComponents (MulAction.fixedPoints Kˣ (closedPoints V)),
+        χ.toFun F = A)
+      (SS : closedPoints V → Prop)
+      (_ : ∀ x, SS x ↔ ∃ b ∈ occ (C.compactification.j x.val),
+        ∃ b' ∈ occ (C.compactification.j x.val), 2 * b ≤ A ∧ A ≤ 2 * b'),
+      ∀ x : closedPoints V, SS x ↔
+        x.val ∈ rankCutPiece v normal x₁ x₂ φ hφ B χ (some A) ha := by
+  intro C W occ rep Z w e L χ hχ A k hk ha SS crit
+  letI := C.actionX₂
+  letI : SheafOfModules.IsCoherent C.E := C.isCoherentE
+  letI : C.E.IsQuasicoherent := SheafOfModules.IsCoherent.isQuasicoherent C.E
+  letI : MulAction Kˣ (closedPoints V) := ClosedPointAction.action v
+  obtain ⟨F₀, hF₀⟩ := id ha
+  obtain ⟨cz₀, hcz₀⟩ := e.surjective F₀
+  obtain ⟨z₀, hz₀c⟩ := ConnectedComponents.surjective_coe cz₀
+  have hz₀ : 2 * w z₀ = A :=
+    (hχ z₀).symm.trans ((congrArg χ.toFun ((congrArg e hz₀c).trans hcz₀)).trans hF₀)
+  exact centerLocus_iff_of_weights (P := closedPoints V) (Zt := Z.left)
+    (MulAction.fixedPoints Kˣ (closedPoints V)) ConnectedComponents.mk χ.toFun
+    (fun z => e (ConnectedComponents.mk z)) w (fun x => occ (C.compactification.j x.val)) L
+    (fun x => x.val ∈ rankCutPiece v normal x₁ x₂ φ hφ B χ (some A) ha) SS A k hk crit hχ
+    (closedFixedPoint_weight v normal x₁ x₂ φ hφ B data)
+    (orbitLimit_weight v normal x₁ x₂ φ hφ B data)
+    (boundaryLimit_weight_bound v normal x₁ x₂ φ hφ B data)
+    (fixedPoint_selfLimit v normal)
+    (OrbitLimits.construction v normal).property.2.2.2.2.2.2.2.2.1
+    (rankCutPiece_spec v normal x₁ x₂ φ hφ B χ (some A) ha)
+    z₀ hz₀
+
+end
+
+end HodgeAtoms

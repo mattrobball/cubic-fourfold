@@ -1,0 +1,117 @@
+module
+
+public meta import HodgeAtoms.Blueprint.Attr
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.intrinsic_relative_normal_cone.intrinsic_cone_descent.cotangent_normal_sheaf_local_model.local_core.smoothChartDescent
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.intrinsic_relative_normal_cone.intrinsic_cone_descent.cotangent_normal_sheaf_local_model.local_core.chartCochainChangeRefinements
+public noncomputable section
+
+namespace HodgeAtoms.Stack.CotangentLocal
+
+open CategoryTheory CategoryTheory.Sheaf CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open MonoidalCategory CartesianMonoidalCategory
+open TauCeti.AlgebraicGeometry TauCeti.AlgebraicGeometry.Spaces
+open TauCeti.SheafOfModules (ringCatSheaf)
+open HodgeAtoms.SchemeEtaleZariski
+open scoped Bicategory Pseudofunctor.StrongTrans
+
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+
+local notation "SDM" T => algebraicSpace_isDeligneMumford (AlgSpace.ofScheme.obj T)
+local notation "ER" X:arg => structureSheafCommRing (schemeStack X).toSchPseudofunctor
+local notation "ModE" X:arg => SheafOfModules.{1} (ringCatSheaf (ER X))
+local notation "η[" i "," X "," Y "]" => inducedEtaleRingedToposMorphism
+  (schemeStackMap i) (SDM X) (SDM Y)
+local notation "pb[" i "," X "," Y "]" => Sheaf.modulePullback _ _ η[i,X,Y]
+attribute [local instance 1200] CategoryTheory.instHasWeakSheafifyOfHasSheafify
+attribute [local instance 1100] CategoryTheory.Limits.hasFiniteLimits_of_hasCountableLimits
+attribute [local irreducible] inducedEtaleRingedToposMorphism Sheaf.modulePullback
+
+local notation "H₀" => DerivedCategory.homologyFunctor _ (0 : ℤ)
+local notation "DP[" i "," X "," Y "]" => ringedToposTotalLeftPullback _ _ η[i,X,Y]
+local notation "SmallRing" P:arg =>
+  structureSheafCommRing (StackInGroupoids.toSchPseudofunctor (schemeStack P))
+
+local notation "DMs" P:arg => algebraicSpace_isDeligneMumford (AlgSpace.ofScheme.obj P)
+
+/- The locally small derived category on the small étale site of a scheme, written as in
+`IsChartCotangentDifferential`, so that the chosen cotangent sheaves agree. -/
+set_option quotPrecheck false in
+local notation "Loc" P:arg =>
+  (letI := derivedSheafLocallySmall.{1} (ringCatSheaf (SmallRing P))
+   MorphismProperty.hasLocalizationOfLocallySmall
+    (HomologicalComplex.quasiIso (SheafOfModules.{1} (ringCatSheaf (SmallRing P)))
+      (ComplexShape.up ℤ))
+    (@DerivedCategory.Q _ _ _
+      (HasDerivedCategory.standard (SheafOfModules.{1} (ringCatSheaf (SmallRing P))))))
+
+set_option backward.isDefEq.respectTransparency false in
+set_option cleanup.letToHave false in
+/-- Smooth projection for a change between normalized chart models. -/
+theorem smoothChartProjection_change {X S : StackInGroupoids.{0}} {p : StackInGroupoids.Hom X S}
+    (mc : ∀ {V W Y : Scheme.{0}} (f : V ⟶ W) (g : W ⟶ Y),
+      (show (schemeStack V).toSchPseudofunctor ⟶ (schemeStack Y).toSchPseudofunctor
+        from schemeStackMap (f ≫ g)) ≅ schemeStackMap f ≫ schemeStackMap g)
+    (u v : RelativeConeEmbeddingChart p) (kc : NormalSheafChartChange p mc v u)
+    (hS : IsAlgebraicStack S) (a : SmoothAtlas S.toSchPseudofunctor)
+    [HasDerivedCategory.{1} (ModE u.U)] [HasDerivedCategory.{1} (ModE v.U)] :
+  let m₀ {Y Z : Scheme.{0}} (g : Y ⟶ Z) :
+      (schemeStack Y).toSchPseudofunctor ⟶ (schemeStack Z).toSchPseudofunctor := schemeStackMap g
+  let e := ((mc v.i kc.ambient.ambientMap).symm ≪≫ eqToIso (congrArg m₀ kc.ambient.commutingSquare) ≪≫ mc kc.ambient.chartMap u.i).symm
+  letI := Loc u.P
+  letI := Loc v.P
+  let A := RelativeDmCotangentPresentation.ofSmoothAtlas (X := schemeStack u.P) (S := S) (f := u.toTarget)
+    (DMs u.P) hS a
+  let A' := RelativeDmCotangentPresentation.ofSmoothAtlas (X := schemeStack v.P) (S := S) (f := v.toTarget)
+    (DMs v.P) hS a
+  let L := @RelativeDmCotangentPresentation.cotangentObject (schemeStack u.P) S u.toTarget (DMs u.P) hS A (Loc u.P)
+  let L' := @RelativeDmCotangentPresentation.cotangentObject (schemeStack v.P) S v.toTarget (DMs v.P) hS A'
+    (Loc v.P)
+  let hΩ := @smoothSchemeCotangentDegreeZero S hS u.P u.toTarget (DMs u.P) u.smooth (hS.diagonal u.P u.toTarget) a (Loc u.P)
+  let hΩ' := @smoothSchemeCotangentDegreeZero S hS v.P v.toTarget (DMs v.P) v.smooth (hS.diagonal v.P v.toTarget) a (Loc v.P)
+  let Ω : u.P.Modules := hΩ.choose
+  let Ω' : v.P.Modules := hΩ'.choose
+  let b : uliftModulePresheaf.{1} u.P.ringCatSheaf.obj Ω.val ≅ schemeEtaleZariskiModulePresheaf u.P
+      ((@DerivedCategory.homologyFunctor _ _ _ (Loc u.P) 0).obj L) := hΩ.choose_spec.2.some
+  let b' : uliftModulePresheaf.{1} v.P.ringCatSheaf.obj Ω'.val ≅ schemeEtaleZariskiModulePresheaf v.P
+      ((@DerivedCategory.homologyFunctor _ _ _ (Loc v.P) 0).obj L') := hΩ'.choose_spec.2.some
+  let eg := kc.ambient.overTarget ≪≫ (Bicategory.rightUnitor (B := SchPseudofunctor.{0}) v.toTarget).symm
+  ∀ (dG : (Scheme.Modules.pullback kc.ambient.chartMap).obj ((Scheme.Modules.pullback u.i).obj Ω) ⟶
+        (Scheme.Modules.pullback v.i).obj Ω')
+    (_hg : IsInducedCotangentTransition hS a u.i v.i kc.ambient.chartMap kc.ambient.ambientMap u.toTarget v.toTarget u.smooth v.smooth kc.ambient.overTarget
+      kc.ambient.commutingSquare _ _ dG)
+    (G : ModE u.U) (G' : ModE v.U)
+    (c : uliftModulePresheaf.{1} u.U.ringCatSheaf.obj ((Scheme.Modules.pullback u.i).obj Ω).val ≅
+      schemeEtaleZariskiModulePresheaf u.U G)
+    (c' : uliftModulePresheaf.{1} v.U.ringCatSheaf.obj ((Scheme.Modules.pullback v.i).obj Ω').val ≅
+      schemeEtaleZariskiModulePresheaf v.U G')
+    (m : (pb[u.i,u.P,u.U]).obj ((H₀).obj L) ⟶ G) (m' : (pb[v.i,v.P,v.U]).obj ((H₀).obj L') ⟶ G')
+    (k : (pb[kc.ambient.chartMap,u.U,v.U]).obj G ⟶ G')
+    (s : (DP[u.i,u.P,u.U]).obj L ≅ (DerivedCategory.singleFunctor _ 0).obj G)
+    (s' : (DP[v.i,v.P,v.U]).obj L' ≅ (DerivedCategory.singleFunctor _ 0).obj G')
+    (_hs : isChartSmoothEnd η[u.i,u.P,u.U] L G m s)
+    (_hs' : isChartSmoothEnd η[v.i,v.P,v.U] L' G' m' s')
+    (_hm : isChartModulePullbackMap u.i Ω ((H₀).obj L) G b c m)
+    (_hm' : isChartModulePullbackMap v.i Ω' ((H₀).obj L') G' b' c' m')
+    (_hk : ∀ (W : u.U.Opens) (x : Γ((Scheme.Modules.pullback u.i).obj Ω, W)),
+      c'.hom.app (op (kc.ambient.chartMap ⁻¹ᵁ W)) (ULift.up (dG.app _
+        (kc.ambient.chartMap.pullbackSections ((Scheme.Modules.pullback u.i).obj Ω) W x))) =
+        chartMateSection kc.ambient.chartMap ((modulePullbackDirectImageAdjunction _ _ η[kc.ambient.chartMap,u.U,v.U]).homEquiv _ _ k)
+          W (c.hom.app (op W) (ULift.up x))),
+    let δ := (ringedToposIsoSymm (etaleRingedToposCompositionIso (schemeStackMap u.i)
+      (schemeStackMap kc.ambient.chartMap) (SDM u.P) (SDM u.U) (SDM v.U))).trans
+      ((etaleRingedToposTwoCellIso (SDM u.P) (SDM v.U) e).trans
+        (etaleRingedToposCompositionIso (schemeStackMap kc.ambient.ambientMap) (schemeStackMap v.i)
+          (SDM u.P) (SDM v.P) (SDM v.U)))
+    (DP[kc.ambient.chartMap,u.U,v.U]).map s.hom ≫ ringedToposSinglePullbackComparison η[kc.ambient.chartMap,u.U,v.U] 0 G ≫
+      (DerivedCategory.singleFunctor _ 0).map k =
+      (ringedToposDerivedPullbackSquareIso η[u.i,u.P,u.U] η[v.i,v.P,v.U] η[kc.ambient.ambientMap,u.P,v.P] η[kc.ambient.chartMap,u.U,v.U] δ).inv.app L ≫
+        (DP[v.i,v.P,v.U]).map ((@RelativeDmCotangentDescent (schemeStack u.P) S (schemeStack v.P) S (DMs u.P) (DMs v.P) hS hS
+        u.toTarget v.toTarget (schemeStackMap kc.ambient.ambientMap) (𝟙 S.toSchPseudofunctor) eg A A' (Loc u.P) (Loc v.P)).val) ≫ s'.hom := by
+  intro m₀ e A A' L L' hΩ hΩ' Ω Ω' b b' eg dG hg G G' c c' m m' k s s' hs hs' hm hm' hk δ
+  let : Smooth kc.ambient.ambientMap := kc.ambient.ambientSmooth
+  refine smoothChartProjection_descent hS a u.i v.i kc.ambient.chartMap kc.ambient.ambientMap u.toTarget v.toTarget u.smooth v.smooth kc.ambient.overTarget
+    kc.ambient.commutingSquare _ _ dG e hg G G' c c' m m' k s s' hs hs' hm hm' rfl rfl ?_
+  simpa only [eqToHom_refl, CategoryTheory.Functor.map_id, Category.id_comp, Category.comp_id] using hk
+
+end HodgeAtoms.Stack.CotangentLocal

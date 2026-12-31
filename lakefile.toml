@@ -1,0 +1,53 @@
+name = "HodgeAtoms"
+defaultTargets = ["HodgeAtoms", "Solution"]
+
+[[lean_lib]]
+name = "HodgeAtoms"
+
+# The statement alone, from Mathlib only (its proof is `sorry` on purpose), and the same statement proved.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[require]]
+name = "HodgeConjecture"
+git = "https://github.com/mattrobball/HodgeConjecture"
+rev = "e991622214adb91f84905cfa9a6d255d63516412"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/mattrobball/TauCeti"
+rev = "d798892d73ef35fb8ea1fabc5ef18a6b592e2940"
+
+[[require]]
+name = "hironaka"
+git = "https://github.com/mattrobball/hironaka"
+rev = "b272b239071a046ec422575d974013d8b53b6986"
+
+[[require]]
+name = "verso"
+git = "https://github.com/leanprover/verso"
+rev = "c0fce8ca212d6a33d010c3be09bec07dfa3b9ed4"
+
+[[require]]
+name = "oka"
+git = "https://github.com/mattrobball/oka"
+rev = "54991863ac7eca03eef3fb5a623d88b094cbc384"
+
+[[require]]
+name = "SymplecticGeometry"
+git = "https://github.com/mattrobball/symplectic-geometry"
+rev = "28444208e4dc6ddb8717d0fc63e831c268303e93"
+
+[[require]]
+name = "Stacks"
+git = "https://github.com/mattrobball/Stacks"
+rev = "c2805510b164072d58d2488bff97a5ab5febc32b"
+
+# Mathlib stays last so that its own dependency versions win.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "6b934b0b2183659763bd0716608b0d4dd9a81cb4"

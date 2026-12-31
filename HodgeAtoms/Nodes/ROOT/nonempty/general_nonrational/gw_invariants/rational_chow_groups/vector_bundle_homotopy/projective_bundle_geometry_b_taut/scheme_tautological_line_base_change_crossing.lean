@@ -1,0 +1,18 @@
+module
+
+public import HodgeAtoms.Nodes.«def».locally_free_section_zero_substack.stack_tautological_line_subbundle.stack_tautological_line_subbundle
+import HodgeAtoms.Nodes.«def».locally_free_section_zero_substack.stack_tautological_line_subbundle.dualPullbackIsoOfIso.api
+import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
+import TauCeti.AlgebraicGeometry.VectorBundle.Functoriality
+import TauCeti.AlgebraicGeometry.VectorBundle.Dual.Pullback
+
+public section
+
+open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry TauCeti.AlgebraicGeometry
+open scoped MonoidalCategory
+
+namespace HodgeAtoms.Stack
+
+universe u
+
+end HodgeAtoms.Stack

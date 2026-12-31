@@ -1,0 +1,22 @@
+module
+
+public meta import HodgeAtoms.Blueprint.Attr
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.bounded_above_qc_projection_formula.derived_tensor_direct_image.scheme_etale_zariski_equivalence.etale_zariski_module_adjunction
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.bounded_above_qc_projection_formula.derived_tensor_direct_image.scheme_etale_zariski_equivalence.etale_zariski_ring_map_flat_at_points
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.bounded_above_qc_projection_formula.derived_tensor_direct_image.scheme_etale_zariski_equivalence.etale_zariski_ringmap_pullback_preserves_monomorphisms_of_flat
+
+public section
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+namespace HodgeAtoms.SchemeEtaleZariski
+
+/-- The étale-to-Zariski module pullback preserves monomorphisms. -/
+@[blueprint "etale_zariski_pullback_preserves_monomorphisms"]
+theorem etaleZariskiPullback_preservesMonomorphisms (X : Scheme) :
+    (etaleZariskiModuleAdjunction X).1.PreservesMonomorphisms := by
+  rw [etaleZariskiModuleAdjunction_fst]
+  exact etaleZariskiRingMapPullback_preservesMonomorphisms_of_flat X
+    (fun x => etaleZariskiRingMap_flat_at_points X x)
+
+end HodgeAtoms.SchemeEtaleZariski

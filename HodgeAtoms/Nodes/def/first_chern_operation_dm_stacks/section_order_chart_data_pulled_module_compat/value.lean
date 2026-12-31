@@ -1,0 +1,3 @@
+module
+
+public import HodgeAtoms.Nodes.«def».first_chern_operation_dm_stacks.section_order_chart_data_pulled_module_compat.section_order_chart_slice_comparison_preserving_sections

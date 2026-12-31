@@ -1,0 +1,229 @@
+module
+
+public meta import HodgeAtoms.Blueprint.Attr
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_statement
+
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.presented_along
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.horizontal
+
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.master_columns
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.bulk_divisor_coefficients.concrete_coefficients.api
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.master_data.admissible_parameter_pullback.admissible_substitution.target_completion_public.IsActualConeBulkStructure
+
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.presented_along.api
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.master_columns.api
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.products
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.transfer
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.curve_transport
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.regular_product.api
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.regular_product.transport
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.canonical_derivatives
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.base_reading
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.center_reading
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.blowup_reading
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.mirror_support
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.bulk_divisor_coefficients.twisted_connection.api
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.assembly.center_transport.pullback_explicit
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.fourier_construction.fourier_connection_intertwining.base_fourier_maps.child1.coordinates_of_target
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.fourier_construction.fourier_connection_intertwining.base_fourier_maps.child1.exists_of_scalar_family
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.fourier_construction.fourier_connection_intertwining.base_fourier_maps.child1.term_finite
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.bulk_divisor_coefficients.curve_coefficient
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.master_data.admissible_parameter_pullback.admissible_substitution.actual_cone_bulk_super_grading
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.assembly.kirwan_core.decomposition_of_matrices.target_independent
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.master_data.admissible_parameter_pullback.admissible_substitution.target_completion_public.isBlowupTargetStructure
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.master_data.admissible_parameter_pullback.admissible_substitution.target_completion_public.blowupTargetCompletion.api
+
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.euler_similarity.euler_intertwining.presented_coordinates
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.master_data.admissible_parameter_pullback.admissible_substitution
+
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.chart_chain
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.transport_operators
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.specialization_data
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.connections.presented_coordinates
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.auxiliary_descent.descended_novikov_coefficients.target.api
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.finite_slice.restricted_isometry.bulk_divisor_coefficients.pullback_base_operators.api
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.initial_euler_eigenvalues.substitution_target_structure
+public section
+
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open MonoidalCategory CartesianMonoidalCategory TauCeti.AlgebraicGeometry
+open scoped MonObj BigOperators Classical DirectSum TensorProduct
+open HodgeAtoms.BlowupCoefficientRings
+open HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.blowup_forward.direct_sum_condition.common_ring_domain.energy_completion_ring.energy_series_comm_ring
+open HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.master_data.equivariant_curve_lattice
+open HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.master_data.equivariant_curve_lattice.grading_and_scalar_roots.ramification_index
+open HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.numerical_curve_classes
+open HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.numerical_curve_classes.cycle_group_and_degree_pairing.one_cycle_pairing
+open HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.numerical_curve_classes.cycle_group_and_degree_pairing.one_cycle_pairing.one_cycle_group
+open HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.quantum_d_module
+
+open HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.iritani_decomposition.master_data.graded_completions.bulk_coordinate_completion.bulk_coordinate_ideal_filtration
+namespace HodgeAtoms
+
+set_option autoImplicit false
+set_option quotPrecheck false
+set_option cleanup.letToHave false
+
+local notation "S" => Spec (CommRingCat.of ℂ)
+local notation "Torus" => TauCeti.SplitTorus.groupScheme ℂ (Fin 1)
+local notation "C[" X "," I "]" => masterBlowupCentre X I
+local notation "W[" X "," I "]" => masterBlowup X I
+local notation "Z[" X "," I "]" => Over.mk ((I).subschemeι ≫ (X).hom)
+local notation "Hℂ" => fun (B : TopCat) (q : ℕ) =>
+  B.singularCohomology (ModuleCat.of ℂ ℂ) ℂ (ModuleCat.of ℂ ℂ) q
+theorem finiteSlice_mirror_support_of_columns :
+    ∀ (X : SmoothProjectiveComplexVariety) (I : X.scheme.IdealSheafData)
+    [AlgebraicGeometry.IsIntegral I.subscheme] [Smooth (I.subschemeι ≫ X.over.hom)]
+    (r : ℕ) (hr : 2 ≤ r)
+    (codimension : ∀ z : I.subscheme, ∃ m : ℕ, (m : ℕ∞) = Order.coheight z ∧
+      ((m + r : ℕ) : ℕ∞) = Order.coheight (I.subschemeι z))
+    (g : degenerationGeometry X.over I ⟨Torus, projectiveLineChartAction (k := ℂ) (index := Fin 1)⟩)
+    (h : DegenerationHyperplaneClasses g)
+    {ιX ιZ : ℕ → Type}
+    (bX : ∀ q, Module.Basis (ιX q) ℂ (Hℂ (TopCat.of (ComplexPoint X.over)) q))
+    (bZ : ∀ q, Module.Basis (ιZ q) ℂ (Hℂ (TopCat.of (ComplexPoint Z[X.over,I])) q))
+    (hUnitX : ∃ i, bX 0 i =
+      TopCat.singularCohomologyZeroOne (k := ℂ) (TopCat.of (ComplexPoint X.over)))
+    (hUnitZ : ∃ i, bZ 0 i =
+      TopCat.singularCohomologyZeroOne (k := ℂ) (TopCat.of (ComplexPoint Z[X.over,I])))
+    (N : ℕ)
+    [Fintype (Σ q, ιX q)] [Fintype (Σ q, ιZ q)]
+    [instK : Fintype ((Σ q, ιX q) ⊕ (Σ q, Fin (r - 1) × ιZ q))]
+    [orderK : LinearOrder ((Σ q, ιX q) ⊕ (Σ q, Fin (r - 1) × ιZ q))],
+    letI : AlgebraicGeometry.IsIntegral X.over.left := X.isIntegral
+    letI : Smooth X.over.hom := X.smooth
+    letI : AlgebraicGeometry.IsProjective X.over.hom := X.projective
+    letI : AlgebraicGeometry.IsProjective (W[X.over,I]).hom := (masterBlowupStableMapTarget X I).2.2
+    letI : IsProper ((masterBlowupCentre X.over I).blowUpπ ≫
+        (X.over ⊗ Over.mk (ProjectiveSpace.toBase (Fin 2) S)).hom) :=
+      masterBlowup_blowUpπ_comp_hom_isProper X.over I
+    letI : ModObj (Torus).X W[X.over,I] := g.action
+    letI : MulAction (𝟙_ (Over S) ⟶ (Torus).X) (ComplexPoint W[X.over,I]) :=
+      CategoryTheory.Hom.mulAction (𝟙_ (Over S))
+    letI : MulAction ℂˣ (ComplexPoint W[X.over,I]) :=
+      MulAction.compHom _ ClosedPointAction.pointsEquiv.symm.toMonoidHom
+    letI : ContinuousSMul ℂˣ (ComplexPoint W[X.over,I]) := complexPoint_continuousSMul W[X.over,I]
+    let F := ComplexPoint W[X.over,I]
+    let A := Polynomial ℂ
+    let H := BorelCohomologyRing F ℂ
+    letI : Module A H := Module.compHom H (Polynomial.aeval (R := ℂ) (borelLambda F ℂ)).toRingHom
+    let J := Fin N ×ₗ ℕ
+    let bulk (degree : Fin N → ℕ) (a : J) : ℤ := 2 - (degree a.1 : ℤ) - 2 * (a.2 : ℤ)
+    let NX := oneCycleGroup X.over.left ⧸
+      (⨅ L : InvertibleSheaf X.over.left, (oneCyclePairing X.over.hom L).ker)
+    let Λ := NX × (Fin 3 → ℤ)
+    let lat := equivariantCurveLattice ℂ X.over I r hr codimension _ g
+    let D := lat.2.1.1
+    let Ct := lat.2.1.2.2
+    let s := ramificationIndex (r : ℤ) (by exact_mod_cast hr)
+    let sub := blowupSubstitutionCoordinates NX s
+    let stride : ℤ := (s : ℤ) / ((r : ℤ) - 1)
+    let du : ℤ := if Even (r : ℤ) then -2 else -1
+    let laur := blowupLaurent ℂ (r : ℤ)
+    letI : CommRing laur.carrier := laur.commRing
+    letI : Algebra ℂ laur.carrier := laur.algebra
+    let IX := Σ q, ιX q
+    let IZ := Σ q, ιZ q
+    let K := IX ⊕ (Σ q, Fin (r - 1) × ιZ q)
+    let Xt := smoothCenterBlowupVariety X I r hr codimension
+    let cn := masterCenterNormalData X I r hr codimension
+    let HX := OrdinaryCohomologyRing (ComplexPoint X.over) ℂ
+    let HT := OrdinaryCohomologyRing (ComplexPoint Xt.over) ℂ
+    let HC := OrdinaryCohomologyRing (ComplexPoint cn.1.over) ℂ
+    let HZ := OrdinaryCohomologyRing (ComplexPoint Z[X.over,I]) ℂ
+    let toCenter : HZ →ₐ[ℂ] HC := ordinaryCohomologyPullback ℂ (Point.continuousMap cn.2.1.hom)
+    let φX (i : IX) : HX := DirectSum.of _ i.1 (bX i.1 i.2)
+    let φZ (i : IZ) : HC := toCenter (DirectSum.of _ i.1 (bZ i.1 i.2))
+    let c := actualSliceFamily X.over ⟨X.isIntegral, X.projective⟩ I r hr codimension
+      g h bX bZ
+      (hUnitX.imp fun _ e => e.trans (TopCat.singularCohomologyZeroOne_def _))
+      (hUnitZ.imp fun _ e => e.trans (TopCat.singularCohomologyZeroOne_def _))
+    ∀ (columnDegree : K → ℕ) (column : K → H),
+      (∀ i : IX, columnDegree (.inl i) = i.1) →
+      (∀ (j : Fin (r - 1)) (i : IZ), columnDegree (.inr ⟨i.1, (j, i.2)⟩) = 2 * j.val + i.1 + 2) →
+      (∀ i : IX, column (.inl i) = DirectSum.of _ i.1 (c.1 i.1 i.2)) →
+      (∀ (j : Fin (r - 1)) (i : IZ), column (.inr ⟨i.1, (j, i.2)⟩) =
+        DirectSum.of _ (2 * j.val + i.1 + 2) (c.2.1 i.1 j i.2)) →
+    let parity : K → ZMod 2 := Sum.elim (fun i => i.1) (fun i => i.1)
+    ∀ (b : Module.Basis (Fin N) A H) (one : Fin N) (degree : Fin N → ℕ),
+      (hb1 : b one = 1) → (hbdeg : ∀ i k, k ≠ degree i → (b i) k = 0) →
+      ∀ (P : MasterFourierParameterSpace X I r hr codimension g (bulk degree)),
+        (hP : GeometricFourierUnitFactorization X I r hr codimension g N b one degree P) →
+        ∀ (bXt : Module.Basis K ℂ HT),
+          (∀ i, bXt i = DirectSum.of _ (columnDegree i)
+            (ConcreteCategory.hom (kirwanMapXTilde h (columnDegree i))
+              ((column i) (columnDegree i)))) →
+          ∀ (ω : AmpleRealDivisorClass C[X.over,I].blowUp)
+            (enum : {n : ℕ // 0 < n} ≃ J)
+            (τIndex : K ↪ {n : ℕ // 0 < n}),
+            StrictMono τIndex →
+            ∀ (dτ : {n : ℕ // 0 < n} → ℕ), (∀ i, dτ (τIndex i) = columnDegree i) →
+              let d (n : {n : ℕ // 0 < n}) : ℕ := degree (enum n).1 + 2 * (enum n).2
+              let degD := lat.1.2.2.2.comp D.subtype
+              ∀ (wtDτ : D →+ ℝ)
+                (dataτ : @ConeBulkCompletionData ℂ _ laur.1 laur.2.1 laur.2.2.1 laur.2.2.2.1 D _ degD wtDτ dτ),
+              let Rτ := coneBulkCompletedAlgebra dataτ
+              let Aτ := finiteConeBulkCompletion dataτ (Finset.univ.map τIndex)
+              let energy := masterEffectiveEnergy X.over I r hr codimension g
+                (masterOrdinaryCurveCoord_surjective X.over I r hr codimension _ g) ω
+              let VSeries := TauCeti.NovikovSeries
+                (TauCeti.SuperMvPowerSeries parity (AlgHom.id (LaurentSeries ℂ) (LaurentSeries ℂ)))
+                D energy
+              let mirror := finiteSliceNormalizedSeries X I r hr codimension g h bX bZ hUnitX hUnitZ N
+                b one degree hb1 hbdeg P hP bXt ω
+              let T := mirror.1
+              let generator (i : K) : VSeries :=
+                TauCeti.NovikovSeries.single 0 (TauCeti.SuperMvPowerSeries.X parity
+                  (AlgHom.id (LaurentSeries ℂ) (LaurentSeries ℂ)) i)
+              ∀ (V : K → VSeries),
+                (∀ i k, (((V i).coeff 0).coeff 0).coeff k = 0) →
+                (∀ i, NovikovSuperSubstitution parity energy V (T i) (generator i)) →
+                (∀ i, NovikovSuperSubstitution parity energy T (V i) (generator i)) →
+                    let coords := finiteSliceMasterCoordinates X I r hr codimension g h bX bZ
+                      hUnitX hUnitZ N b
+                    let EvenIndexτ := {n : {n : ℕ // 0 < n} // Even (dτ n)}
+                    let OddIndexτ := {n : {n : ℕ // 0 < n} // Odd (dτ n)}
+                    let Bulkτ := (EvenIndexτ →₀ ℕ) × Finset OddIndexτ
+                    -- the degree of a monomial in the coordinates `b_n` of degree `2 - dτ n`
+                    let weightτ (ν : Bulkτ) : ℤ :=
+                      ν.1.sum (fun n m => (m : ℤ) * (2 - (dτ n.val : ℤ))) +
+                        ∑ n ∈ ν.2, (2 - (dτ n.val : ℤ))
+                    let coeffτ (y : Rτ) (β : D) (ν : Bulkτ) (z : ℕ) (k : ℤ) : ℂ :=
+                      laur.presentation.coefficient z k (coneBulkCoefficient dataτ β ν y)
+                    -- `y` has the coefficients of the series `u` (no `z`, exponents scaled by `stride`)
+                    let hasSeries (u : VSeries) (y : Rτ) : Prop :=
+                      ∀ (β : D) (n : K →₀ ℕ) (z : ℕ) (k : ℤ),
+                        (∀ j, Odd (columnDegree j) → n j ≤ 1) →
+                        let n' := Finsupp.mapDomain τIndex n
+                        coeffτ y β
+                            (n'.subtypeDomain (fun j => Even (dτ j)),
+                              n'.support.subtype (fun j => Odd (dτ j))) z k =
+                          if z = 0 ∧ stride ∣ k then
+                            ((u.coeff β).coeff n).coeff (k / stride) else 0
+                    ∀ (v : K → {x : Rτ // x ∈ Aτ}),
+                      (∀ i, hasSeries (V i) (v i).val) →
+                      ∀ (gen : {n : ℕ // 0 < n} → Rτ),
+                        (∀ a, gen a = ∑ i : K, coords i (enum a) • (v i).val) →
+                        ∀ a β (ν : Bulkτ) z k, coeffτ (gen a) β ν z k ≠ 0 →
+                          z = 0 ∧ (ν.2.card : ZMod 2) = (d a : ZMod 2) := by
+  intro X I _ _ r hr codimension g h ιX ιZ bX bZ hUnitX hUnitZ N _ _ instK orderK
+    F A H J bulk NX Λ lat D Ct s sub stride du laur IX IZ K Xt cn HX HT HC HZ toCenter φX φZ c
+    cd col hcl hcr hvl hvr
+  have hbulk := @finiteSlice_mirror_bulk_support X I _ _ r hr codimension g h ιX ιZ bX bZ
+    hUnitX hUnitZ N _ _ instK orderK
+  extract_lets -descend at hbulk
+  rename_i columnDegree column _parity
+  have heq : cd = columnDegree := by
+    funext i
+    rcases i with i | ⟨q, j, i⟩
+    · exact hcl i
+    · exact hcr j ⟨q, i⟩
+  have hcol : col = column := by
+    funext i
+    rcases i with i | ⟨q, j, i⟩
+    · exact hvl i
+    · exact hvr j ⟨q, i⟩
+  subst cd col
+  exact hbulk
+
+end HodgeAtoms

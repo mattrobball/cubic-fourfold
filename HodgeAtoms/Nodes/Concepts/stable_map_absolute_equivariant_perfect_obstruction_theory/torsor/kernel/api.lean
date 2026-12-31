@@ -1,0 +1,32 @@
+module
+public meta import HodgeAtoms.Blueprint.Attr
+public import HodgeAtoms.Nodes.Concepts.stable_map_absolute_equivariant_perfect_obstruction_theory.torsor.kernel
+import all HodgeAtoms.Nodes.Concepts.stable_map_absolute_equivariant_perfect_obstruction_theory.torsor.kernel
+public section
+open CategoryTheory AlgebraicGeometry TauCeti.AlgebraicGeometry HodgeAtoms.Stack
+open TauCeti.SheafOfModules (ringCatSheaf)
+open scoped Bicategory Pseudofunctor.StrongTrans MonObj
+namespace HodgeAtoms
+attribute [local instance] smallEtaleHasDerivedCategory instModObjOverSchemeSpecOfMkId_hodgeAtoms
+set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
+
+open Bicategory
+/-- Give the cocycle on every test stack to establish the kernel condition. -/
+theorem dmModuleKernelCocycle_of_span {P Z : StackInGroupoids.{0}} (c : StackInGroupoids.Hom P Z)
+    (hP : IsDeligneMumford P) (hZ : IsDeligneMumford Z) (M : DifferentialStackModules P) :
+  let _R := twoFibreProductStack c c
+  let hR := dmStackFibreProduct_isDeligneMumford c c hP hZ hP
+  let a := TauCeti.Stack.twoFiberProduct.fst.{1,0} c c
+  let b := TauCeti.Stack.twoFiberProduct.snd.{1,0} c c
+  ∀ e : ((dmModulePullback a hP hR).obj M ≅ (dmModulePullback b hP hR).obj M),
+    (∀ (D : StackInGroupoids.{0}) (hD : IsDeligneMumford D),
+    SpanTransportCocycle (S := SchPseudofunctor.{0}) (P := P.toSchPseudofunctor)
+      (Z := Z.toSchPseudofunctor) (R := (twoFibreProductStack c c).toSchPseudofunctor)
+      (D := D.toSchPseudofunctor) (E := DifferentialStackModules D)
+      c a b (twoFibreProductComm c c)
+      (fun f : StackInGroupoids.Hom D P => (dmModulePullback f hP hD).obj M)
+      (dmKernelPath c hP hZ M e D hD)) → dmModuleKernelCocycle c hP hZ M e := by
+  intro R hR a b e he
+  exact he
+end HodgeAtoms

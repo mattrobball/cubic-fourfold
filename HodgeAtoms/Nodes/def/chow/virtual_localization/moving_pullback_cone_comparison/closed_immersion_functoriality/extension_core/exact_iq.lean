@@ -1,0 +1,75 @@
+module
+
+public meta import HodgeAtoms.Blueprint.Attr
+public import HodgeAtoms.Nodes.Concepts.virtual_class_equivalence_transport.descent_change_presentation
+public import HodgeAtoms.Nodes.«def».chow.virtual_localization.moving_pullback_cone_comparison.closed_immersion_functoriality.extension_core.canonical_triangle
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.perfect_obstruction_theory.bf_extension_criterion.relative_dm_cotangent_descent.relative_dm_cotangent_pasting
+public import HodgeAtoms.Nodes.«def».chow.virtual_localization.moving_pullback_cone_comparison.closed_immersion_functoriality.extension_core.exact_truncation
+public import HodgeAtoms.Nodes.Concepts.bf_virtual_class_flat_base_change.chart_criterion.change_target
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.intrinsic_relative_normal_cone.local_cone_stack_comparison.relative_cone_pointed_action_pullback_public.pullbackStackOver
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.relative_cotangent_flat_base_change.dm_stack_derived_pullback.api
+
+import HodgeAtoms.Nodes.«def».chow.virtual_localization.moving_pullback_cone_comparison.closed_immersion_functoriality.extension_core.identity_projection
+import HodgeAtoms.Nodes.«def».chow.virtual_localization.moving_pullback_cone_comparison.closed_immersion_functoriality.extension_core.exact_tower
+public section
+open AlgebraicGeometry CategoryTheory TauCeti.AlgebraicGeometry HodgeAtoms.Stack
+open CategoryTheory.Pretriangulated CategoryTheory.Sheaf
+open TauCeti.SheafOfModules (ringCatSheaf)
+open scoped Bicategory Pseudofunctor.StrongTrans
+
+namespace HodgeAtoms
+attribute [local instance] smallEtaleHasDerivedCategory
+local notation "ModT(" Y ")" => SheafOfModules (ringCatSheaf (structureSheafCommRing
+  (StackInGroupoids.toSchPseudofunctor Y)))
+
+/-- The canonical comparisons of conormal terms for nested closed immersions
+are exact in the middle after identifying the final term by μ. -/
+theorem coneSpecialization_exactIQ {U M : StackInGroupoids.{0}} {S : Scheme.{0}}
+    {p : M.toSchPseudofunctor ⟶ (schemeStack S).toSchPseudofunctor}
+    {j : U.toSchPseudofunctor ⟶ (schemeStack S).toSchPseudofunctor}
+    (hU : IsDeligneMumford U) (hM : IsDeligneMumford M) (hS : IsAlgebraicStack (schemeStack S))
+    (h : U.toSchPseudofunctor ⟶ M.toSchPseudofunctor) (closed : HodgeAtoms.Stack.IsClosedImmersion h)
+    (A : RelativeDmCotangentPresentation p) (D : RelativeDmCotangentPresentation j)
+    (I : RelativeDmCotangentPresentation h)
+    {L : ModT(M)} {J K N : ModT(U)}
+    (ca : (DerivedCategory.TStructure.t.truncGE (-1)).obj (A.cotangentObject hM hS) ≅
+      ((DerivedCategory.singleFunctor _ 0).obj L)⟦(1 : ℤ)⟧)
+    (cd : (DerivedCategory.TStructure.t.truncGE (-1)).obj (D.cotangentObject hU hS) ≅
+      ((DerivedCategory.singleFunctor _ 0).obj J)⟦(1 : ℤ)⟧)
+    (ci : (DerivedCategory.TStructure.t.truncGE (-1)).obj (I.cotangentObject hU hM.isAlgebraicStack) ≅
+      ((DerivedCategory.singleFunctor _ 0).obj N)⟦(1 : ℤ)⟧)
+    {r : (schemeStack S).toSchPseudofunctor ⟶ (schemeStack S).toSchPseudofunctor} (hr : r = 𝟙 _)
+    {f : U.toSchPseudofunctor ⟶ U.toSchPseudofunctor} (hf : f = 𝟙 _)
+    (e : h ≫ p ≅ j ≫ r) (e' : f ≫ j ≅ h ≫ p)
+    (i : (modulePullback _ _ (inducedEtaleRingedToposMorphism h hM hU)).obj L ⟶ J)
+    (b : (modulePullback _ _ (inducedEtaleRingedToposMorphism f hU hU)).obj J ⟶ N)
+    (q : J ⟶ K) (μ : K ⟶ N) [IsIso μ]
+    (hi : (RelativeDmCotangentDescent hM hU hS hS p j h r e A D).val ≫ conormalTruncationMap cd =
+      (dmStackDerivedPullback h hM hU).map (conormalTruncationMap ca) ≫
+      ringedToposSinglePullbackComparison (inducedEtaleRingedToposMorphism h hM hU) (-1) L ≫
+      (DerivedCategory.singleFunctor _ (-1)).map i)
+    (hb : (RelativeDmCotangentDescent hU hU hS hM.isAlgebraicStack j h f p e' D I).val ≫
+      conormalTruncationMap ci = (dmStackDerivedPullback f hU hU).map (conormalTruncationMap cd) ≫
+      ringedToposSinglePullbackComparison (inducedEtaleRingedToposMorphism f hU hU) (-1) J ≫
+      (DerivedCategory.singleFunctor _ (-1)).map b)
+    (hq : q ≫ μ =
+      (eqToIso (congrArg (fun t => modulePullback.{1} _ _ (inducedEtaleRingedToposMorphism t hU hU)) hf) ≪≫
+       modulePullbackTwoIso.{1} (etaleRingedToposIdentityIso U hU) ≪≫
+       modulePullbackIdIso (structureSheafCommRing U.toSchPseudofunctor)).inv.app J ≫ b) :
+    ∃ w : i ≫ q = 0, (ShortComplex.mk i q w).Exact := by
+  revert e e' i b q μ
+  cases hr
+  cases hf
+  intro e e' i b q μ _ hi hb hq
+  have he : e' = λ_ j ≪≫ (ρ_ j).symm ≪≫ e.symm := by
+    apply Iso.ext
+    ext V x
+    exact Stack.schemeStack_hom_subsingleton V _ _ _ _
+  rw [he] at hb
+  let m := modulePullbackTwoIso.{1} (etaleRingedToposIdentityIso U hU) ≪≫
+    modulePullbackIdIso (structureSheafCommRing U.toSchPseudofunctor)
+  have hq₀ : q ≫ μ = m.inv.app J ≫ b := hq.trans
+    (congrArg (fun t => t ≫ b) (Category.comp_id (m.inv.app J)))
+  exact coneSpecialization_exactTower hU hM hS h closed A D I ca cd ci e i b q μ hi hb hq₀
+
+end HodgeAtoms

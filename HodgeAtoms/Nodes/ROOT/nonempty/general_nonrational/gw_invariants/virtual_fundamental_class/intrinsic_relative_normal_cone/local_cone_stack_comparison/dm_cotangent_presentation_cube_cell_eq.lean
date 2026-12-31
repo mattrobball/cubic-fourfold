@@ -1,0 +1,218 @@
+module
+
+public meta import HodgeAtoms.Blueprint.Attr
+
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.perfect_obstruction_theory.bf_extension_criterion.relative_dm_cotangent_descent.relative_dm_cotangent_total_square
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.perfect_obstruction_theory.bf_extension_criterion.relative_dm_cotangent_descent.relative_dm_cotangent_pasting.ringed_topos_chart_cell_pasting
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.relative_duality_vector_bundle.perfect_dual_etale_fppf_comparison.etale_ringed_topos_composition_iso
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.relative_duality_vector_bundle.perfect_dual_etale_fppf_comparison.etale_ringed_topos_two_cell_iso
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.relative_cotangent_flat_base_change.dm_stack_derived_pullback.ringed_topos_module_pullback.ringed_topos_morphism.ringed_topos_iso_symm
+public import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.relative_cotangent_flat_base_change.dm_stack_derived_pullback.ringed_topos_module_pullback.ringed_topos_morphism.two_morphism_identity
+
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.intrinsic_relative_normal_cone.local_cone_stack_comparison.relative_cech_square_augmentation_paste
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.intrinsic_relative_normal_cone.local_cone_stack_comparison.relative_cech_square_augmentation_two_cell
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.perfect_obstruction_theory.bf_extension_criterion.relative_dm_cotangent_descent.relative_dm_cotangent_pasting.ringed_topos_chart_cell_pasting.api
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.perfect_obstruction_theory.bf_extension_criterion.relative_dm_cotangent_descent.relative_dm_cotangent_pasting.ringed_topos_chart_cell_pasting.cell_exists
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.perfect_obstruction_theory.bf_extension_criterion.relative_dm_cotangent_descent.relative_dm_cotangent_pasting.relative_cech_atlas_source_paste
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.relative_cotangent_flat_base_change.representable_morphism_cotangent_complex.simplicial_space_etale_ringed_comp_iso
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.bounded_above_qc_projection_formula.representable_projection_descent.dm_etale_derived_pullback_coherence.etale_ringed_topos_composition_pentagon
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.relative_cotangent_flat_base_change.dm_stack_derived_pullback.ringed_topos_module_pullback.ringed_topos_morphism
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.relative_cotangent_flat_base_change.dm_stack_derived_pullback.ringed_topos_module_pullback.ringed_topos_morphism.iso_api
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.relative_cotangent_flat_base_change.dm_stack_derived_pullback.ringed_topos_module_pullback.ringed_topos_morphism.iso_alpha_unique
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.relative_cotangent_flat_base_change.dm_stack_derived_pullback.ringed_topos_module_pullback.ringed_topos_morphism.iso_eq_transport_alpha
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.relative_cotangent_flat_base_change.dm_stack_derived_pullback.ringed_topos_module_pullback.ringed_topos_morphism.ringed_topos_iso_symm.api
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.relative_cotangent_flat_base_change.dm_stack_derived_pullback.ringed_topos_module_pullback.ringed_topos_morphism.comp_whisker_first.api
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.relative_cotangent_flat_base_change.dm_stack_derived_pullback.ringed_topos_module_pullback.ringed_topos_morphism.comp_whisker_second.api
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.relative_duality_and_cotangent_morphism.relative_cotangent_flat_base_change.dm_stack_derived_pullback.ringed_topos_total_left_pullback.module_pullback_coherence.coherence
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.intrinsic_relative_normal_cone.local_cone_stack_comparison.dm_cotangent_presentation_cube_cell_core
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.intrinsic_relative_normal_cone.local_cone_stack_comparison.dm_cotangent_presentation_cube_cell_alpha_eq
+import HodgeAtoms.Nodes.ROOT.nonempty.general_nonrational.gw_invariants.virtual_fundamental_class.intrinsic_relative_normal_cone.local_cone_stack_comparison.dm_cotangent_presentation_cube_cell_paste
+
+public noncomputable section
+
+namespace HodgeAtoms.Stack
+
+open AlgebraicGeometry CategoryTheory Bicategory Opposite SimplicialSpaceEtaleSite
+open CategoryTheory.Sheaf TauCeti.AlgebraicGeometry
+open TauCeti.AlgebraicGeometry.Spaces (AlgSpace)
+open scoped Bicategory Pseudofunctor.StrongTrans
+
+universe u
+
+local notation "SM" => HodgeAtoms.Stack.ofPresheafHom
+local notation "Ringed" a:arg =>
+  SimplicialSpaceEtaleSite.ringedToposMorphism a
+    (SimplicialSpaceEtaleSite.pullbackFunctor_isSiteMorphism a)
+
+set_option cleanup.letToHave false in
+/-- The two ways of pasting the ringed-topos cube attached to a presentation map
+`P : A₁ → B` over `(g, h, e)` agree. -/
+@[blueprint "dm_cotangent_presentation_cube_cell_eq"]
+theorem dmCotangentPresentationMap_cube_cell_eq
+    {X₁ S₁ X₂ S₂ : StackInGroupoids.{u}}
+    (hX₁ : IsDeligneMumford X₁) (hS₁ : IsDeligneMumford S₁)
+    (hX₂ : IsDeligneMumford X₂) (hS₂ : IsDeligneMumford S₂)
+    {f₁ : X₁.toSchPseudofunctor ⟶ S₁.toSchPseudofunctor}
+    {f₂ : X₂.toSchPseudofunctor ⟶ S₂.toSchPseudofunctor}
+    {g : X₂.toSchPseudofunctor ⟶ X₁.toSchPseudofunctor}
+    {h : S₂.toSchPseudofunctor ⟶ S₁.toSchPseudofunctor}
+    {e : g ≫ f₁ ≅ f₂ ≫ h}
+    {A₁ : RelativeDmCotangentPresentation f₁} {B : RelativeDmCotangentPresentation f₂}
+    (P : RelativeDmCotangentPresentationMap A₁ B g h e) :
+    let idX₁ : X₁.toSchPseudofunctor ⟶ X₁.toSchPseudofunctor := 𝟙 _
+    let idS₁ : S₁.toSchPseudofunctor ⟶ S₁.toSchPseudofunctor := 𝟙 _
+    let idX₂ : X₂.toSchPseudofunctor ⟶ X₂.toSchPseudofunctor := 𝟙 _
+    let idS₂ : S₂.toSchPseudofunctor ⟶ S₂.toSchPseudofunctor := 𝟙 _
+    let hIdX₁ := stackIdentity_isRepresentable X₁
+    let hIdS₁ := stackIdentity_isRepresentable S₁
+    let hIdX₂ := stackIdentity_isRepresentable X₂
+    let hIdS₂ := stackIdentity_isRepresentable S₂
+    let cellF₁ : f₁ ≫ idS₁ ≅ idX₁ ≫ f₁ :=
+      (Bicategory.rightUnitor (B := SchPseudofunctor.{u}) f₁).trans
+        (Bicategory.leftUnitor (B := SchPseudofunctor.{u}) f₁).symm
+    let cellF₂ : f₂ ≫ idS₂ ≅ idX₂ ≫ f₂ :=
+      (Bicategory.rightUnitor (B := SchPseudofunctor.{u}) f₂).trans
+        (Bicategory.leftUnitor (B := SchPseudofunctor.{u}) f₂).symm
+    let cellG : g ≫ idX₁ ≅ idX₂ ≫ g :=
+      (Bicategory.rightUnitor (B := SchPseudofunctor.{u}) g).trans
+        (Bicategory.leftUnitor (B := SchPseudofunctor.{u}) g).symm
+    let cellH : h ≫ idS₁ ≅ idS₂ ≫ h :=
+      (Bicategory.rightUnitor (B := SchPseudofunctor.{u}) h).trans
+        (Bicategory.leftUnitor (B := SchPseudofunctor.{u}) h).symm
+    let d₁ := relativeCechSquareSourceMap hS₁.isAlgebraicStack hX₁.isAlgebraicStack
+      idS₁ idX₁ hIdS₁ hIdX₁ f₁ f₁ cellF₁ A₁.base A₁.source A₁.chartMap A₁.chartComm
+    let d₂ := relativeCechSquareSourceMap hS₂.isAlgebraicStack hX₂.isAlgebraicStack
+      idS₂ idX₂ hIdS₂ hIdX₂ f₂ f₂ cellF₂ B.base B.source B.chartMap B.chartComm
+    let p := relativeCechSquareSourceMap hX₁.isAlgebraicStack hX₂.isAlgebraicStack
+      idX₁ idX₂ hIdX₁ hIdX₂ g g cellG A₁.source B.source P.sourceMap P.sourceComm
+    let q := relativeCechSquareSourceMap hS₁.isAlgebraicStack hS₂.isAlgebraicStack
+      idS₁ idS₂ hIdS₁ hIdS₂ h h cellH A₁.base B.base P.baseMap P.baseComm
+    let g₁ := inducedEtaleRingedToposMorphism f₁ hS₁ hX₁
+    let g₂ := inducedEtaleRingedToposMorphism f₂ hS₂ hX₂
+    let ηX := inducedEtaleRingedToposMorphism g hX₁ hX₂
+    let ηS := inducedEtaleRingedToposMorphism h hS₁ hS₂
+    let ε₁ := relativeCotangentAugmentation hX₁.isAlgebraicStack idX₁ hIdX₁ A₁.source hX₁
+    let ε'₁ := relativeCotangentAugmentation hS₁.isAlgebraicStack idS₁ hIdS₁ A₁.base hS₁
+    let ε₂ := relativeCotangentAugmentation hX₂.isAlgebraicStack idX₂ hIdX₂ B.source hX₂
+    let ε'₂ := relativeCotangentAugmentation hS₂.isAlgebraicStack idS₂ hIdS₂ B.base hS₂
+    let δ_top : RingedToposMorphism.Iso (g₁.comp ηX) (ηS.comp g₂) :=
+      (ringedToposIsoSymm (etaleRingedToposCompositionIso f₁ g hS₁ hX₁ hX₂)).trans
+        ((etaleRingedToposTwoCellIso hS₁ hX₂ e).trans
+          (etaleRingedToposCompositionIso h f₂ hS₁ hS₂ hX₂))
+    let H := P.totalSquares hX₁ hX₂ hS₁.isAlgebraicStack hS₂.isAlgebraicStack
+    let d_P := H.1.choose_spec.choose
+    let eX := H.2.choose_spec.choose_spec.choose
+    ∀ {q₁ q₂ qS : _}
+      (v₁ : relativeCechSquareHasPoints hS₁.isAlgebraicStack hX₁.isAlgebraicStack
+        idS₁ idX₁ hIdS₁ hIdX₁ f₁ f₁ cellF₁ A₁.base A₁.source A₁.chartMap A₁.chartComm d₁ q₁)
+      (v₂ : relativeCechSquareHasPoints hS₂.isAlgebraicStack hX₂.isAlgebraicStack
+        idS₂ idX₂ hIdS₂ hIdX₂ f₂ f₂ cellF₂ B.base B.source B.chartMap B.chartComm d₂ q₂)
+      (vS : relativeCechSquareHasPoints hS₁.isAlgebraicStack hS₂.isAlgebraicStack
+        idS₁ idS₂ hIdS₁ hIdS₂ h h cellH A₁.base B.base P.baseMap P.baseComm q qS)
+      (δ₁ : RingedToposMorphism.Iso (ε'₁.comp (Ringed d₁)) (g₁.comp ε₁))
+      (δ'₁ : RingedToposMorphism.Iso (g₁.comp ε₁) (ε'₁.comp (Ringed d₁)))
+      (δ₂ : RingedToposMorphism.Iso (ε'₂.comp (Ringed d₂)) (g₂.comp ε₂))
+      (δ'₂ : RingedToposMorphism.Iso (g₂.comp ε₂) (ε'₂.comp (Ringed d₂)))
+      (eS : RingedToposMorphism.Iso (ε'₁.comp (Ringed q)) (ηS.comp ε'₂)),
+      δ'₁.toGeometricIso.alpha = δ₁.toGeometricIso.alpha.symm →
+      δ'₂.toGeometricIso.alpha = δ₂.toGeometricIso.alpha.symm →
+      relativeCechSquareAugmentationOnRepresentables hS₁ hX₁
+        hS₁.isAlgebraicStack hX₁.isAlgebraicStack idS₁ idX₁ hIdS₁ hIdX₁ f₁ f₁ cellF₁
+        A₁.base A₁.source A₁.chartMap A₁.chartComm v₁ δ₁ →
+      relativeCechSquareAugmentationOnRepresentables hS₂ hX₂
+        hS₂.isAlgebraicStack hX₂.isAlgebraicStack idS₂ idX₂ hIdS₂ hIdX₂ f₂ f₂ cellF₂
+        B.base B.source B.chartMap B.chartComm v₂ δ₂ →
+      relativeCechSquareAugmentationOnRepresentables hS₁ hS₂
+        hS₁.isAlgebraicStack hS₂.isAlgebraicStack idS₁ idS₂ hIdS₁ hIdS₂ h h cellH
+        A₁.base B.base P.baseMap P.baseComm vS eS →
+      ∃ δ_cube : RingedToposMorphism.Iso (g₁.comp (ηX.comp ε₂)) ((ηS.comp ε'₂).comp (Ringed d₂)),
+        RingedToposChartCellPastes δ_cube δ_top δ'₂
+          (RingedToposMorphism.Iso.refl (ηX.comp ε₂))
+          (RingedToposMorphism.Iso.refl (ηS.comp ε'₂)) ∧
+        RingedToposChartCellPastes δ_cube δ'₁ d_P
+          (ringedToposIsoSymm eX) (ringedToposIsoSymm eS) := by
+  intro idX₁ idS₁ idX₂ idS₂ hIdX₁ hIdS₁ hIdX₂ hIdS₂ cellF₁ cellF₂ cellG cellH
+    d₁ d₂ p q g₁ g₂ ηX ηS ε₁ ε'₁ ε₂ ε'₂ δ_top H d_P eX
+    q₁ q₂ qS v₁ v₂ vS δ₁ δ'₁ δ₂ δ'₂ eS hα₁ hα₂ hrep₁ hrep₂ hrepS
+  obtain ⟨δ_R, hR⟩ := ringedToposChartCellPastes_exists δ_top δ'₂
+    (RingedToposMorphism.Iso.refl (ηX.comp ε₂))
+    (RingedToposMorphism.Iso.refl (ηS.comp ε'₂))
+  obtain ⟨δ_L, hL⟩ := ringedToposChartCellPastes_exists δ'₁ d_P
+    (ringedToposIsoSymm eX) (ringedToposIsoSymm eS)
+  suffices hRL : δ_R = δ_L by
+    exact ⟨δ_R, hR, hRL ▸ hL⟩
+  let m : B.source.U ⟶ A₁.base.U := P.sourceMap ≫ A₁.chartMap
+  let sL : SM (yoneda.map m) ≅ SM (yoneda.map P.sourceMap) ≫ SM (yoneda.map A₁.chartMap) :=
+    eqToIso (congrArg SM (yoneda.map_comp P.sourceMap A₁.chartMap)) ≪≫
+      Pseudofunctor.ofPresheafMapComp (yoneda.map P.sourceMap) (yoneda.map A₁.chartMap)
+  have hcomp_R : yoneda.map m = yoneda.map B.chartMap ≫ yoneda.map P.baseMap := by
+    dsimp only [m]
+    rw [P.chartsComm, yoneda.map_comp]
+  let sR : SM (yoneda.map m) ≅ SM (yoneda.map B.chartMap) ≫ SM (yoneda.map P.baseMap) :=
+    eqToIso (congrArg SM hcomp_R) ≪≫
+      Pseudofunctor.ofPresheafMapComp (yoneda.map B.chartMap) (yoneda.map P.baseMap)
+  let cL : SM (yoneda.map m) ≫ A₁.base.map ≅ B.source.map ≫ g ≫ f₁ :=
+    ((((Bicategory.whiskerRightIso sL A₁.base.map ≪≫ (α_ _ _ _)) ≪≫
+      Bicategory.whiskerLeftIso (SM (yoneda.map P.sourceMap)) A₁.chartComm) ≪≫
+      (α_ _ _ _).symm) ≪≫ Bicategory.whiskerRightIso P.sourceComm f₁) ≪≫ (α_ _ _ _)
+  let cR : SM (yoneda.map m) ≫ A₁.base.map ≅ B.source.map ≫ f₂ ≫ h :=
+    ((((Bicategory.whiskerRightIso sR A₁.base.map ≪≫ (α_ _ _ _)) ≪≫
+      Bicategory.whiskerLeftIso (SM (yoneda.map B.chartMap)) P.baseComm) ≪≫
+      (α_ _ _ _).symm) ≪≫ Bicategory.whiskerRightIso B.chartComm h) ≪≫ (α_ _ _ _)
+  have hcLR : cL ≪≫ Bicategory.whiskerLeftIso B.source.map e = cR :=
+    dmCotangentPresentationMap_hcLR P
+  obtain ⟨hpL, σL, qL, vL, cmpL, hσL, hcmpL_paste, hcmpL_rep⟩ :=
+    dmCotangentPresentationCubeCell_paste hS₁ hX₁ hX₂ f₁ g A₁.base A₁.source B.source
+      A₁.chartComm P.sourceComm cL sL rfl v₁ H.2.choose_spec.choose δ₁ eX hrep₁
+      H.2.choose_spec.choose_spec.choose_spec
+  obtain ⟨hpR, σR, qR, vR, cmpR, hσR, hcmpR_paste, hcmpR_rep⟩ :=
+    dmCotangentPresentationCubeCell_paste hS₁ hS₂ hX₂ h f₂ A₁.base B.base B.source
+      P.baseComm B.chartComm cR sR rfl vS v₂ eS δ₂ hrepS hrep₂
+  let cellF₂H : (f₂ ≫ h) ≫ idS₁ ≅ idX₂ ≫ (f₂ ≫ h) :=
+    (Bicategory.rightUnitor (B := SchPseudofunctor.{u}) (f₂ ≫ h)).trans
+      (Bicategory.leftUnitor (B := SchPseudofunctor.{u}) (f₂ ≫ h)).symm
+  let pL := relativeCechSquareSourceMap hS₁.isAlgebraicStack hX₂.isAlgebraicStack
+    idS₁ idX₂ hIdS₁ hIdX₂ (g ≫ f₁) (g ≫ f₁)
+    ((Bicategory.rightUnitor (B := SchPseudofunctor.{u}) (g ≫ f₁)).trans
+      (Bicategory.leftUnitor (B := SchPseudofunctor.{u}) (g ≫ f₁)).symm) A₁.base B.source m cL
+  let pR := relativeCechSquareSourceMap hS₁.isAlgebraicStack hX₂.isAlgebraicStack
+    idS₁ idX₂ hIdS₁ hIdX₂ (f₂ ≫ h) (f₂ ≫ h) cellF₂H A₁.base B.source m cR
+  obtain ⟨hpLR, htwo⟩ := relativeCechSquareAugmentation_twoCell hS₁ hX₂ e A₁.base B.source m cL cR hcLR
+  let tLR : RingedToposMorphism.Iso (Ringed pR) (Ringed pL) := ringedIsoOfEq hpLR.symm
+  let cmpL' : RingedToposMorphism.Iso (ε'₁.comp (Ringed pR))
+      ((inducedEtaleRingedToposMorphism (f₂ ≫ h) hS₁ hX₂).comp ε₂) :=
+    (ringedToposCompWhiskerSecondIso ε'₁ tLR).trans
+      (cmpL.trans (ringedToposCompWhiskerFirstIso (etaleRingedToposTwoCellIso hS₁ hX₂ e) ε₂))
+  have hcmpL'_alpha : cmpL'.toGeometricIso.alpha =
+      eqToIso (congrArg (fun p => (ε'₁.comp (Ringed p)).geometric.L) hpLR.symm) ≪≫
+        cmpL.toGeometricIso.alpha ≪≫
+        Functor.isoWhiskerRight (etaleRingedToposTwoCellIso hS₁ hX₂ e).toGeometricIso.alpha ε₂.geometric.L := by
+    dsimp only [cmpL']
+    rw [RingedToposMorphism.Iso.trans_alpha, RingedToposMorphism.Iso.trans_alpha,
+      ringedToposCompWhiskerSecondIso_alpha, ringedToposCompWhiskerFirstIso_alpha,
+      ringedIsoOfEq_whiskerLeft_alpha hpLR.symm ε'₁]
+    rfl
+  have hcmpL'_rep : relativeCechSquareAugmentationOnRepresentables hS₁ hX₂
+      hS₁.isAlgebraicStack hX₂.isAlgebraicStack idS₁ idX₂ hIdS₁ hIdX₂ (f₂ ≫ h) (f₂ ≫ h) cellF₂H
+      A₁.base B.source m cR vR cmpL' :=
+    htwo vL vR cmpL cmpL' hcmpL_rep hcmpL'_alpha
+  have hcmp_eq : cmpL' = cmpR :=
+    relativeCechSquareAugmentationOnRepresentables_unique hS₁ hX₂
+      hS₁.isAlgebraicStack hX₂.isAlgebraicStack idS₁ idX₂ hIdS₁ hIdX₂ (f₂ ≫ h) (f₂ ≫ h) cellF₂H
+      A₁.base B.source m cR vR hcmpL'_rep hcmpR_rep
+  have hdPα : d_P.toGeometricIso.alpha =
+      σL.toGeometricIso.alpha.symm ≪≫
+        eqToIso (congrArg (fun p => (Ringed p).geometric.L) hpLR) ≪≫
+        σR.toGeometricIso.alpha :=
+    dmCotangentPresentationCubeCell_dP_alpha hpL hpR hpLR H.1.choose σL σR d_P hσL hσR
+      H.1.choose_spec.choose_spec
+  have hcmp_alpha :
+      eqToIso (congrArg (fun p => (ε'₁.comp (Ringed p)).geometric.L) hpLR.symm) ≪≫
+        cmpL.toGeometricIso.alpha ≪≫
+        Functor.isoWhiskerRight (etaleRingedToposTwoCellIso hS₁ hX₂ e).toGeometricIso.alpha ε₂.geometric.L =
+      cmpR.toGeometricIso.alpha :=
+    hcmpL'_alpha.symm.trans (congrArg (fun i => i.toGeometricIso.alpha) hcmp_eq)
+  exact dmCotangentPresentationCubeCell_alpha_eq hX₁ hS₁ hX₂ hS₂ hpLR σL σR d_P eX eS
+    δ₁ δ'₁ δ₂ δ'₂ cmpL cmpR δ_R δ_L hα₁ hα₂ hR hL hcmpL_paste hcmpR_paste hcmp_alpha hdPα
+
+end HodgeAtoms.Stack

@@ -1,0 +1,280 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# DRAFT, schema v0.4. Merged Dec 29 2026 from operator/release-prep (Dec 24). Fill every TODO before release.
+version: "v0.4"
+
+project:
+  name: "Hodge atoms: a nonrational cubic fourfold"
+  description: >-
+    A Lean 4 proof that some smooth complex cubic fourfold is not rational, and that a very general one
+    is not. This is Theorem 6.8 of Katzarkov, Kontsevich, Pantev and Yu. The proof follows the idea of theirs
+    but does not define or use Hodge atoms.
+  url: "https://github.com/mattrobball/cubic-fourfold"
+  date: "TODO: release date"
+  authors: ["Matthew Robert Ballard"]
+  responsible_maintainers: ["Matthew Robert Ballard"]
+  license: "Apache-2.0"
+  funding:
+    - >-
+      This material is based upon work supported by the National Science Foundation under Award Nos. 2302263 and
+      2412040. Any opinions, findings and conclusions or recommendations expressed in this material are those of
+      the author and do not necessarily reflect the views of the National Science Foundation.
+    - "Renaissance Philanthropy, AI for Math Fund: supported the use of Claude Ultra, ChatGPT Pro 500, GitHub Copilot, Muse and OpenCode Go."
+    - "Anthropic: Claude Team plan for scientists, for the maintainer's research group at the University of South Carolina and for ICARM."
+    - "OpenAI: ChatGPT Plus through ChatGPT for Academic Researchers, and a complimentary ChatGPT Pro 200 account until mid-November 2026."
+    - "Google: Antigravity, through its free access for scientists."
+    - "xAI: a complimentary Grok Heavy account."
+    - "SAIR Foundation: hosted open models."
+  maintenance: "archival"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.AG", "math.SG"]
+  msc2020: ["14E08", "14J35", "14N35", "14C30"]
+
+sources:
+  - title: "Birational Invariants from Hodge Structures and Quantum Multiplication"
+    authors: ["Ludmil Katzarkov", "Maxim Kontsevich", "Tony Pantev", "Tony Yue Yu"]
+    id: "arXiv:2508.05105v2"
+    type: "article"
+    location: "https://arxiv.org/abs/2508.05105v2, Theorem 6.8"
+    relationship: "formalizes"
+    license: "arXiv non-exclusive distribution licence"
+    author_endorsement: "other"
+    note: "The maintainer discussed the project with one author at the start. The paper's authors did not take part in the formalization and have not reviewed or endorsed it."
+  - title: "Quantum cohomology of blowups"
+    authors: ["Hiroshi Iritani"]
+    id: "arXiv:2307.13555v3"
+    type: "article"
+    location: "https://arxiv.org/abs/2307.13555v3, Theorem 5.18"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "Source of the decomposition for a blowup. See PAPERS.md."
+  - title: "On the irrationality of cubic fourfolds"
+    authors: ["Jérémy Guéré"]
+    id: "arXiv:2603.04518v2"
+    type: "article"
+    location: "https://arxiv.org/abs/2603.04518v2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "A proof of the same theorem without atoms. PAPERS.md compares it with this one."
+  # The works that the statements in this development cite most often for the steps in between:
+  - title: "The Stacks Project"
+    authors: ["The Stacks Project authors"]
+    id: "https://stacks.math.columbia.edu"
+    type: "web reference"
+    relationship: "background"
+  - title: "Torification and Factorization of Birational Maps"
+    authors: ["Dan Abramovich", "Kalle Karu", "Kenji Matsuki", "Jarosław Włodarczyk"]
+    id: "arXiv:math/9904135"
+    type: "article"
+    relationship: "background"
+    note: "Weak factorization."
+  - title: "The intrinsic normal cone"
+    authors: ["Kai Behrend", "Barbara Fantechi"]
+    id: "arXiv:alg-geom/9601010"
+    type: "article"
+    relationship: "background"
+    note: "Virtual classes."
+  - title: "Localization of virtual classes"
+    authors: ["Tom Graber", "Rahul Pandharipande"]
+    id: "arXiv:alg-geom/9708001"
+    type: "article"
+    relationship: "background"
+  - title: "Virtual localization revisited"
+    authors: ["Dhyan Aranha", "Adeel A. Khan", "Alexei Latyntsev", "Hyeonjun Park", "Charanya Ravi"]
+    id: "arXiv:2207.01652"
+    type: "article"
+    relationship: "background"
+  - title: "Torus localization and wall crossing for cosection localized virtual cycles"
+    authors: ["Huai-Liang Chang", "Young-Hoon Kiem", "Jun Li"]
+    id: "arXiv:1502.00078"
+    type: "article"
+    relationship: "background"
+  - title: "Quantum Riemann-Roch, Lefschetz and Serre"
+    authors: ["Tom Coates", "Alexander Givental"]
+    id: "arXiv:math/0110142"
+    type: "article"
+    relationship: "background"
+  - title: "Notes on stable maps and quantum cohomology"
+    authors: ["William Fulton", "Rahul Pandharipande"]
+    id: "arXiv:alg-geom/9608011"
+    type: "article"
+    relationship: "background"
+  - title: "Cycle groups for Artin stacks"
+    authors: ["Andrew Kresch"]
+    id: "arXiv:math/9810166"
+    type: "article"
+    relationship: "background"
+  - title: "Intersection Theory"
+    authors: ["William Fulton"]
+    id: "doi:10.1007/978-1-4612-1700-8"
+    type: "book"
+    relationship: "background"
+  - title: "Hodge Theory and Complex Algebraic Geometry I, II"
+    authors: ["Claire Voisin"]
+    id: "doi:10.1017/CBO9780511615344"
+    type: "book"
+    relationship: "background"
+
+related_formalizations:
+  - {id: "https://github.com/Paul-Lez/HodgeConjecture", relationship: "builds-on", note: "Used in a modified copy."}
+  - {id: "https://github.com/TauCetiProject/TauCeti", relationship: "builds-on", note: "Used in a modified copy."}
+  - {id: "https://github.com/resolutionorg/hironaka", relationship: "builds-on", note: "Used in a modified copy."}
+  - {id: "https://github.com/lana-agents/oka", relationship: "builds-on", note: "Used in a modified copy, reduced to the part needed."}
+  - {id: "https://github.com/FormalCommons/symplectic-geometry", relationship: "builds-on", note: "Used in a modified copy."}
+  - {id: "https://github.com/AxiomMath/Stacks", relationship: "builds-on", note: "Used in a modified copy, with its declarations moved into one namespace."}
+
+toolchain:
+  system: "lean4"
+  system_version: "leanprover/lean4:v4.37.0-rc1"
+  dependencies:
+    - "mathlib4@6b934b0b2183659763bd0716608b0d4dd9a81cb4"
+    - "HodgeConjecture (modified) https://github.com/mattrobball/HodgeConjecture@e991622214adb91f84905cfa9a6d255d63516412"
+    - "Tau Ceti (modified) https://github.com/mattrobball/TauCeti@d798892d73ef35fb8ea1fabc5ef18a6b592e2940"
+    - "hironaka (modified) https://github.com/mattrobball/hironaka@b272b239071a046ec422575d974013d8b53b6986"
+    - "oka (modified) https://github.com/mattrobball/oka@54991863ac7eca03eef3fb5a623d88b094cbc384"
+    - "symplectic-geometry (modified) https://github.com/mattrobball/symplectic-geometry@28444208e4dc6ddb8717d0fc63e831c268303e93"
+    - "Stacks (modified) https://github.com/mattrobball/Stacks@c2805510b164072d58d2488bff97a5ab5febc32b"
+  build_manifest_url: "https://github.com/mattrobball/cubic-fourfold/blob/main/lake-manifest.json"
+
+status:
+  scope: "Both statements of Challenge.lean. Nothing is assumed from the literature."   # CONFIRM after the comparator
+  sorry_count: -1            # TODO from the final build
+  sorry_in_definitions: -1   # TODO from the final build
+  axioms: ["propext", "Classical.choice", "Quot.sound"]   # TODO confirm with #print axioms
+  main_results:
+    - declaration: "CubicFourfold.exists_not_rational"
+      file: "Solution.lean"
+      sorry_count: -1        # TODO
+      axioms: ["propext", "Classical.choice", "Quot.sound"]   # TODO confirm
+      comparator_config: "comparator.json"
+      literature_dependencies: []   # TODO confirm
+    - declaration: "CubicFourfold.very_general_not_rational"
+      file: "Solution.lean"
+      sorry_count: -1        # TODO
+      axioms: ["propext", "Classical.choice", "Quot.sound"]   # TODO confirm
+      comparator_config: "comparator.json"
+      literature_dependencies: []   # TODO confirm
+
+automation:
+  methods:   # one entry per working period, with the models that made at least 100 runs in it
+    - method: "agent"
+      models: ["gpt-5.6-luna", "gpt-5.6-terra", "gpt-6-luna", "grok-4.6", "gpt-6.1-sol", "grok-4.7", "claude-haiku-5-5", "gpt-6.1-terra", "claude-opus-5-5", "gemini-4-argon", "claude-sonnet-5-5", "gpt-6-astra", "gemini-3.8-flash", "muse-ember-1.0", "gpt-5.6-sol", "muse-spark-1.3", "gpt-6-sol"]
+      framework: "custom, over Claude Code, Codex, OpenCode, Grok, Muse, Copilot and Antigravity"
+      tool_setup: >-
+        A central service handed out statements and proofs, and kept the record. Agents called directors each ran one
+        part of the mathematics. Every statement was to be reviewed before work on it went on.
+      cost:
+        wall_time: "September 11 to November 10, 2026"
+        agent_runs: 201464
+    - method: "agent"
+      models: ["muse-ember-1.1", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna", "claude-sonnet-5-5", "grok-4.7", "muse-ember-1.0", "claude-opus-5-5", "gemini-4-neon", "mai-code-2", "gemini-4-hydrogen", "ChatGPT on the web", "gpt-6.1-sol", "gpt-6.3-astra", "mai-code-2-flash", "muse-wonder-full-1.0", "muse-wonder-1.0", "deepseek-v4.1-flash", "gemini-4-carbon", "glm-5.3-flash", "gpt-6.2-astra", "inkling-2-small", "claude-haiku-5-5", "gemini-4-argon", "claude-fable-5-2"]
+      framework: "custom, over Claude Code, Codex, OpenCode, Grok, Muse, Copilot and Antigravity"
+      tool_setup: >-
+        The service was replaced by a command-line tool over a graph of small statements, each written in English
+        and in Lean. Authors and reviewers were separate runs. Three reviews were asked of each statement: should it
+        exist as stated, does it reuse what exists, and does the Lean say what the English says. Work was compiled
+        in batches before it was merged. Definitions and statements came first, proofs last.
+      cost:
+        wall_time: "November 11 to December 16, 2026"
+        agent_runs: 131705
+    - method: "agent"
+      models: ["muse-ember-1.1", "gpt-6.1-terra", "grok-4.7", "claude-opus-5-5", "ergo", "gpt-6-luna", "claude-sonnet-5-6", "deepseek-v4.1-flash", "claude-sonnet-5-5", "gemini-4-neon", "gemini-helium", "claude-opus-5-6", "gpt-6.3-astra", "muse-glimmer-1.5-30b-8bit"]
+      framework: "custom, over Claude Code, Codex, OpenCode, Grok, Muse, Copilot and Antigravity"
+      tool_setup: >-
+        The same tool with a different rule: finish proofs first. A statement could be split into smaller ones only
+        when it was proved from them in the same piece of work.
+      cost:
+        wall_time: "December 17 to December 22, 2026"
+        agent_runs: 20559
+    - method: "agent"
+      models: ["deepseek-v4.1-flash", "muse-ember-1.1", "inkling-2-small", "gpt-6.3-astra", "claude-sonnet-5-6", "subq-savant-1.4", "gemini-4-neon", "claude-opus-5-6", "mistral-5-flash"]
+      framework: "custom, over Claude Code, Codex, OpenCode, Grok, Muse, Copilot and Antigravity"
+      tool_setup: >-
+        Routine reviews were stopped. Lead agents each took one part of the proof and directed other agents.
+        Whoever doubted a statement raised it with a lead.
+      cost:
+        wall_time: "December 23 to December 30, 2026"
+        agent_runs: 9854
+  totals:
+    agent_runs: "About 364,000 agent runs, about half of them under a minute"
+    person_hours: "Roughly 500 to 650, estimated from the times of one person's messages. Mostly watching the operator's chat and logs and directing the agents."
+    hardware: "One 18-core Mac and a build VM; models by API and subscription"
+    includes_failures: true
+  lines_in_release:   # estimate: non-blank lines (5,812,124 in all), credited to the model whose saved work first had the text
+    - {model: "muse-ember-1.1", lines: 1321572}
+    - {model: "gpt-6.3-astra", lines: 1099929}
+    - {model: "gemini-4-neon", lines: 902545}
+    - {model: "claude-opus-5-6", lines: 589421}
+    - {model: "deepseek-v4.1-flash", lines: 462882}
+    - {model: "claude-sonnet-5-6", lines: 255677}
+    - {model: "claude-opus-5-5", lines: 254378}
+    - {model: "gpt-6.2-sol", lines: 144452}
+    - {model: "gpt-6-luna", lines: 130123}
+    - {model: "inkling-2-small", lines: 120700}
+    - {model: "muse-ember-1.0", lines: 100268}
+    - {model: "grok-4.7", lines: 64020}
+    - {model: "gemini-helium", lines: 58207}
+    - {model: "claude-fable-5-2", lines: 57853}
+    - {model: "gpt-6.1-terra", lines: 34637}
+    - {model: "claude-sonnet-5-5", lines: 31357}
+    - {model: "gpt-6.2-astra", lines: 21173}
+    - {model: "subq-savant-1.4", lines: 19602}
+    - {model: "glm-5.3-flash", lines: 16945}
+    - {model: "ergo", lines: 11617}
+    - {model: "gpt-6.1-sol", lines: 9084}
+    - {model: "mai-code-2", lines: 4536}
+    - {model: "gemini-4-hydrogen", lines: 4136}
+    - {model: "mistral-5-flash", lines: 3641}
+    - {model: "muse-wonder-full-1.0", lines: 1594}
+    - {model: "mai-code-2-flash", lines: 1453}
+    - {model: "gemini-4-carbon", lines: 1411}
+    - {model: "claude-fable-5-1", lines: 1164}
+    - {model: "library updates", lines: 21052}
+    - {model: "model or version not recorded", lines: 63111}
+    - {model: "other named models", lines: 3584}
+  spend_usd: "about $184,000 at API list prices (estimate, not cash paid)"
+  notes: >-
+    None of the Lean or mathematics in this development was written by hand. Cost is token usage valued at
+    published API list prices, not cash paid; free models are valued at the paid rate. Not counted: about
+    2,200 web chat sessions, which report no usage, and about 0.4 billion tokens on models without a known price.
+
+fidelity:
+  divergences: >-
+    The paper's Theorem 6.8 says that a very general cubic fourfold is not rational. Here "very general" is
+    spelled out: the cubic is smooth and none of countably many nonzero polynomials vanishes at its
+    coefficients. The existence of one nonrational smooth cubic fourfold is stated separately.
+    PAPERS.md lists what the proof takes from the papers and where it differs from them.
+
+review:
+  status: "partly agent-reviewed"
+  reviewers: ["Matthew Robert Ballard (Challenge.lean only)", "AI agents, in separate runs from the authors"]
+  notes: >-
+    Many statements were never reviewed. The release has 89,096 recorded statements, helper lemmas included. Agents
+    reviewed 43,016 of them at least once, and 19,148 passed all three reviews: should it exist as stated, does it
+    reuse what exists, does the Lean say what the English says. Of the 12,134 definitions, 8,076 passed the last of
+    these. Routine reviews stopped on December 23, 2026. Of the 42,388 statements first recorded from December 24 on,
+    4 had any of these reviews. For 1,892 statements the last answer to some review was no; the record does not say how many were
+    changed afterwards. These counts follow each statement by name, and a review may have read an earlier version.
+    After the proof was finished, agents wrote out its argument from the Lean without being given the papers, and other
+    agents compared that with the papers. PAPERS.md is the result.
+
+alignment:
+  namespace: "CubicFourfold"
+  statements:
+    - source: "arXiv:2508.05105v2, Theorem 6.8 (existence)"
+      lean: "CubicFourfold.exists_not_rational"
+      module: "Solution"
+      status: "in progress"   # TODO: proved
+      note: "Existence of one nonrational smooth cubic fourfold."
+    - source: "arXiv:2508.05105v2, Theorem 6.8"
+      lean: "CubicFourfold.very_general_not_rational"
+      module: "Solution"
+      status: "in progress"   # TODO: proved
+      note: "Stated through the coefficients of the cubic form."
+
+acknowledgements: >-
+  Thanks to Tony Pantev. This work builds on Mathlib and on the authors of HodgeConjecture, Tau Ceti,
+  hironaka, oka, the symplectic geometry library and Stacks.
