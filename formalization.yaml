@@ -125,6 +125,13 @@ related_formalizations:
   - {id: "https://github.com/lana-agents/oka", relationship: "builds-on", note: "Used in a modified copy, reduced to the part needed."}
   - {id: "https://github.com/FormalCommons/symplectic-geometry", relationship: "builds-on", note: "Used in a modified copy."}
   - {id: "https://github.com/AxiomMath/Stacks", relationship: "builds-on", note: "Used in a modified copy, with its declarations moved into one namespace."}
+  # Other Lean work on the same subjects, found by a web and GitHub search on 2026-12-31. The list may be incomplete.
+  - id: "https://github.com/mark-raugas/k3-atoms-lean"
+    relationship: "independent"
+    note: "Formalizes statements from M. Raugas, arXiv:2608.12191, on K3 atoms of the cubic fourfold. Some are proved outright and some take cited results as hypotheses. Not used here."
+  - id: "https://github.com/jingxiangma/AxiomaticGW"
+    relationship: "independent"
+    note: "Gromov-Witten theory from its axioms, including higher genus. This project instead constructs the genus-zero theory from stable maps. Not used here."
 
 toolchain:
   system: "lean4"
