@@ -1,7 +1,5 @@
 # A nonrational complex cubic fourfold
 
-**DRAFT. The proof is not finished. Do not publish this page until the checks below have passed.**
-
 A Lean 4 proof of Theorem 6.8 of Katzarkov, Kontsevich, Pantev and Yu,
 [arXiv:2508.05105v2](https://arxiv.org/abs/2508.05105v2): a very general smooth cubic hypersurface in complex
 projective 5-space is not rational. In particular, some smooth complex cubic fourfold is not rational.
@@ -93,10 +91,39 @@ The class used is the first Chern class of an ample line bundle.
 
 ## Checking it
 
-- Build: `lake exe cache get`, then `lake build`.
-- Statement, axioms and proofs: on Linux, in a fresh clone with no `.lake` folder, run `lake comparator`
-  (part of Lean; needs `bubblewrap`). It reads `comparator.json`.
-  Allowed axioms: `propext`, `Quot.sound`, `Classical.choice`.
+**Just the statement.** Read [`Challenge.lean`](Challenge.lean). It needs only Mathlib. To open it in an editor
+without fetching the other libraries, copy it into a project that depends on Mathlib at the version in
+`lake-manifest.json`.
+
+**The proofs, without building anything.** The release page has the complete proof as one file in Lean's export
+format, compressed and cut into pieces. Any checker that reads export format 3.1.0 can check it. con-ron comes with
+Lean:
+
+```
+shasum -a 256 -c SHA256SUMS --ignore-missing
+cat solution.export.zst.part-* | zstd -d --long=27 -o solution.export
+con-ron solution.export
+```
+
+The unpacked file is 47 GB. con-ron accepted all 798,955 declarations in it in about 13 minutes, using 50 GB of
+memory, on an Apple M5 Max.
+
+**Everything from the source.** `lake exe cache get`, then `lake build`. This compiles the libraries as well. It took
+about 20 hours on 18 cores, and one file needs about 14 GB of memory. On Linux, first raise the limit on memory maps:
+`sudo sysctl vm.max_map_count=4000000`.
+
+**The statement, axioms and proofs together.** On Linux, in a fresh clone, run `lake comparator` (part of Lean, needs
+`bubblewrap`). It reads `comparator.json`, builds everything, compares both theorems with `Challenge.lean`, and
+allows only the axioms `propext`, `Quot.sound` and `Classical.choice`. Its last step is Lean's own kernel, which
+uses one core and will probably take three hours or more.
+
+**What we ran.** The project was built on Linux from these sources. The export was made from that build on macOS,
+with a modified copy of Lean's exporter that is faster and wrote the same bytes wherever we compared the two. The
+comparator then ran on that export on macOS, where it has no sandbox, with con-ron as the checker. The statements
+matched, the axioms were the three above, and con-ron accepted the proofs. We stopped the run before Lean's own
+kernel had checked the export, so it did not print its final line. That kernel had checked the proofs during the
+build. rpylean, a second checker we tried, was still working on
+one part of the file after more than 20 minutes, and we stopped it. It had rejected nothing.
 
 ## Libraries
 

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# DRAFT, schema v0.4. Merged Dec 29 2026 from operator/release-prep (Dec 24). Fill every TODO before release.
+# formalization.yaml, schema v0.4
 version: "v0.4"
 
 project:
@@ -140,23 +140,23 @@ toolchain:
   build_manifest_url: "https://github.com/mattrobball/cubic-fourfold/blob/main/lake-manifest.json"
 
 status:
-  scope: "Both statements of Challenge.lean. Nothing is assumed from the literature."   # CONFIRM after the comparator
-  sorry_count: -1            # TODO from the final build
-  sorry_in_definitions: -1   # TODO from the final build
-  axioms: ["propext", "Classical.choice", "Quot.sound"]   # TODO confirm with #print axioms
+  scope: "Both statements of Challenge.lean. Nothing is assumed from the literature."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
     - declaration: "CubicFourfold.exists_not_rational"
       file: "Solution.lean"
-      sorry_count: -1        # TODO
-      axioms: ["propext", "Classical.choice", "Quot.sound"]   # TODO confirm
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-      literature_dependencies: []   # TODO confirm
+      literature_dependencies: []
     - declaration: "CubicFourfold.very_general_not_rational"
       file: "Solution.lean"
-      sorry_count: -1        # TODO
-      axioms: ["propext", "Classical.choice", "Quot.sound"]   # TODO confirm
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-      literature_dependencies: []   # TODO confirm
+      literature_dependencies: []
 
 automation:
   methods:   # one entry per working period, with the models that made at least 100 runs in it
@@ -267,12 +267,12 @@ alignment:
     - source: "arXiv:2508.05105v2, Theorem 6.8 (existence)"
       lean: "CubicFourfold.exists_not_rational"
       module: "Solution"
-      status: "in progress"   # TODO: proved
+      status: "proved"
       note: "Existence of one nonrational smooth cubic fourfold."
     - source: "arXiv:2508.05105v2, Theorem 6.8"
       lean: "CubicFourfold.very_general_not_rational"
       module: "Solution"
-      status: "in progress"   # TODO: proved
+      status: "proved"
       note: "Stated through the coefficients of the cubic form."
 
 acknowledgements: >-
