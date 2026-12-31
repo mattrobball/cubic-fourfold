@@ -21,7 +21,7 @@ This project is a practical experiment. It asks:
 
 ## Status
 
-The repository will not be kept up to date, and errors will not be fixed.
+The repository will not be kept up to date, and errors will not be fixed unless they are egregious.
 
 ## What is proved
 
