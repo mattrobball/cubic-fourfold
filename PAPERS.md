@@ -1,12 +1,15 @@
 # How the argument relates to the papers
 
+*AI agents compared the formal proof with the papers. Claude, an AI agent made by Anthropic, wrote this page from their
+reports under Matthew Robert Ballard's direction. The authors of the papers had no part in it.*
+
 The formal proof follows ideas from three papers:
 
 - **KKPY**: Katzarkov, Kontsevich, Pantev and Yu, *Birational invariants from Hodge structures and quantum multiplication* ([arXiv:2508.05105v2](https://arxiv.org/abs/2508.05105v2))
 - **Guéré**: *On the irrationality of cubic fourfolds* ([arXiv:2603.04518v2](https://arxiv.org/abs/2603.04518v2))
 - **Iritani**: *Quantum cohomology of blowups* ([arXiv:2307.13555v3](https://arxiv.org/abs/2307.13555v3))
 
-The first part lists what it takes from them. The second lists the arguments that we did not find in any of the three, and what the formal proof leaves out. These are choices agents made during the formalization. They say nothing about whether the original arguments are correct.
+The first part lists what it takes from them. The second lists the arguments that the agents did not find in any of the three, and what the formal proof leaves out. These are choices agents made during the formalization. They say nothing about whether the original arguments are correct.
 
 Notation: for a smooth projective complex variety, D is the complex span of the rational Hodge classes and W is the sum of the H^{p,q} with p - q = 2. The polynomials f and g are the characteristic polynomials, on D and on W, of quantum multiplication by the Euler vector field, with parameters restricted to D. A cubic means a smooth cubic fourfold, and h is its hyperplane class.
 
@@ -28,7 +31,7 @@ Notation: for a smooth projective complex variety, D is the complex span of the 
 
 **Reducing the variables (all three).** The divisor equation absorbs the divisor variables, and the string equation leaves the unit variable only as a shift of the operator (KKPY pp. 29-31; Guéré pp. 5-6, 20, who keeps the divisor variables; Iritani p. 11). Curve classes are grouped by numerical equivalence, as in KKPY (p. 8).
 
-## What we did not find in the papers
+## What the agents did not find in the papers
 
 **Very general cubics.** KKPY (p. 69) and Guéré (p. 33) start from a cubic whose rational (2,2) classes are the multiples of h^2. The formal proof does not show that a very general cubic has this property. It shows that, outside countably many proper closed sets, every class of a surface is a multiple of h^2. The surfaces in cubic fourfolds are covered by countably many families. If the cubics in a family fill a dense set, some of them lie near the Fermat cubic and have only the multiples of h^2 as rational (2,2) classes, and intersection numbers carry the conclusion to the whole family. The other families are excluded. If the cubic is rational, then every rational (2,2) class is a combination of classes of surfaces, by weak factorization, and so is a multiple of h^2. Rationality is therefore used twice, here and for the obstruction.
 

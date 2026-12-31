@@ -9,7 +9,7 @@ project:
     is not. This is Theorem 6.8 of Katzarkov, Kontsevich, Pantev and Yu. The proof follows the idea of theirs
     but does not define or use Hodge atoms.
   url: "https://github.com/mattrobball/cubic-fourfold"
-  date: "TODO: release date"
+  date: "2026-12-31"
   authors: ["Matthew Robert Ballard"]
   responsible_maintainers: ["Matthew Robert Ballard"]
   license: "Apache-2.0"
@@ -259,7 +259,7 @@ review:
     4 had any of these reviews. For 1,892 statements the last answer to some review was no; the record does not say how many were
     changed afterwards. These counts follow each statement by name, and a review may have read an earlier version.
     After the proof was finished, agents wrote out its argument from the Lean without being given the papers, and other
-    agents compared that with the papers. PAPERS.md is the result.
+    agents compared that with the papers. PAPERS.md is the result. AI agents also drafted README.md, PAPERS.md and this file.
 
 alignment:
   namespace: "CubicFourfold"
