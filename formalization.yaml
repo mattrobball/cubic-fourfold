@@ -208,7 +208,20 @@ automation:
   totals:
     agent_runs: "About 364,000 agent runs, about half of them under a minute"
     person_hours: "Roughly 500 to 650, estimated from the times of one person's messages. Mostly watching the operator's chat and logs and directing the agents."
-    hardware: "One 18-core Mac and a build VM; models by API and subscription"
+    hardware:
+      main_machine: "One Mac: Apple M5 Max, 18 cores, 128 GB of memory. It ran the agents, most of the compiling and the landing builds."
+      development_vm: >-
+        A macOS virtual machine with 8 cores and 16 GB of memory (macOS 26.6.2), used from December 12 to 30, 2026. It
+        added to the Mac's compute: it took some of the compiles that agents asked for, each limited to 6 GB of memory.
+        From December 12 to 17 it was mostly set aside for the modified copy of Stacks.
+      release_build_vm: >-
+        A Linux virtual machine on the Mac itself, used on December 30 and 31, 2026, only to build and check the release.
+        It shared the Mac's cores and memory and added no compute. It ran in Apple's container tool 1.8.0, with
+        Ubuntu 24.04 on arm64, 18 cores, 100 GB of memory and 64 GB of swap. Mathlib was downloaded ready-built. The
+        project and the six modified libraries were built from source in about 20 hours, with interruptions. The most
+        demanding file used about 14 GB. The build needed vm.max_map_count=4000000.
+      release_checks: "The export and the comparator with con-ron ran on the Mac itself, not in a virtual machine. con-ron used 50 GB of memory."
+      models: "By API and subscription, and a few open models run locally"
     includes_failures: true
   lines_in_release:   # estimate: non-blank lines (5,812,124 in all), credited to the model whose saved work first had the text
     - {model: "muse-ember-1.1", lines: 1321572}
