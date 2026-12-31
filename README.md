@@ -50,16 +50,19 @@ the exact hypotheses.
   and blowdowns along smooth irreducible centres. The centres avoid any chosen open set where the map is already an
   isomorphism. The proof uses resolution of singularities from hironaka. `HodgeAtoms.weakFactorization`
 
-**Gromov–Witten theory, genus zero only**
+**Virtual fundamental classes (Behrend–Fantechi)**
 
-- The stack of stable maps to a variety, with any number of markings and any curve class, is a proper
-  Deligne–Mumford stack of finite type. `HodgeAtoms.Stack.stableMapDMRealization_properties`
 - A definition of the virtual fundamental class of Behrend and Fantechi, over any field, for a separated
   Deligne–Mumford stack of finite type with a map to a smooth equidimensional stack. It takes a relative perfect
   obstruction theory with a global two-term resolution of fixed ranks, and a presentation of its cone.
   `HodgeAtoms.Stack.behrendFantechiVirtualClass`
 - The class is compatible with representable flat base change.
   `HodgeAtoms.Stack.behrendFantechiVirtualClass_flatBaseChange`
+
+**Gromov–Witten theory, genus zero only**
+
+- The stack of stable maps to a variety, with any number of markings and any curve class, is a proper
+  Deligne–Mumford stack of finite type. `HodgeAtoms.Stack.stableMapDMRealization_properties`
 - The perfect obstruction theory on stable maps, relative to the stack of prestable curves, and the virtual class it
   gives in the expected dimension. `HodgeAtoms.Stack.stableMapPerfectObstructionTheory`,
   `HodgeAtoms.Stack.expectedDimensionAndChowDegree`
@@ -145,9 +148,9 @@ for this project. Each copy describes them in `CHANGES-hodge-atoms.md`.
 ## How it was made
 
 Matthew Robert Ballard directed this project and maintains it. AI agents wrote the Lean and worked out the
-mathematics from the paper and the published literature. None of it was written by hand. `formalization.yaml` lists
+mathematics from the paper and the published literature. None of it was written by hand. [`formalization.yaml`](formalization.yaml) lists
 the models and how much each one wrote. Agents also drafted the text of this page, [`PAPERS.md`](PAPERS.md) and
-`formalization.yaml`.
+[`formalization.yaml`](formalization.yaml).
 
 The project was split into many small statements, each written in English and in Lean. Separate agent runs wrote and
 reviewed them, and some reviews were skipped. Ballard read the main statement.
