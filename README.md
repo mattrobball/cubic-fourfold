@@ -153,7 +153,7 @@ the models and how much each one wrote. Agents also drafted the text of this pag
 [`formalization.yaml`](formalization.yaml).
 
 The project was split into many small statements, each written in English and in Lean. Separate agent runs wrote and
-reviewed them, and some reviews were skipped. Ballard read the main statement.
+reviewed them, but more than half were never reviewed. Ballard read the main statement.
 
 ## Thanks
 
