@@ -1,7 +1,7 @@
 # How the argument relates to the papers
 
 *AI agents compared the formal proof with the papers. Claude, an AI agent made by Anthropic, wrote this page from their
-reports under Matthew Robert Ballard's direction. The authors of the papers had no part in it.*
+reports under Matthew Robert Ballard's direction.*
 
 The formal proof follows ideas from three papers:
 

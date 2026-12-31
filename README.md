@@ -74,7 +74,7 @@ the exact hypotheses.
   theorems do not need it.
 - A virtual localization formula for a one-dimensional torus. It takes as given a resolution of the moving part of the
   obstruction theory, the contributions of the fixed components, and an isogeny after which the fixed locus is stable.
-  For stable maps we prove that these contributions exist, once the torus action is replaced by a suitable cover.
+  For stable maps the project proves that these contributions exist, once the torus action is replaced by a suitable cover.
   `HodgeAtoms.localizedClass_eq_sum_of_resolution`,
   `HodgeAtoms.exists_stableMapVirtualClass_eq_sum_contributions`
 - One direction of quantum Riemann–Roch for the inverse Euler class: the operator carries points of the ordinary
@@ -123,16 +123,15 @@ uses one core and will probably take three hours or more.
 **What was run.** The project was built on Linux from these sources. The export was made from that build on macOS,
 with a modified copy of Lean's exporter that is faster and wrote the same bytes wherever the two were compared. The
 comparator then ran on that export on macOS, where it has no sandbox, with con-ron as the checker. The statements
-matched, the axioms were the three above, and con-ron accepted the proofs. Claude ran these checks and stopped the comparator before
-Lean's own kernel had checked the export, so it did not print its final line. That kernel had checked the proofs during the
-build. rpylean, a second checker, was still working on one part of the file after more than 20 minutes and was
-stopped. It had rejected nothing.
+matched, the axioms were the three above, and con-ron accepted the proofs. Claude ran these checks and stopped the
+comparator before Lean's own kernel had checked the export, so it did not print its final line. That kernel had
+checked the proofs during the build. rpylean, a second checker, was still working on one part of the file after more
+than 20 minutes and was stopped. It had rejected nothing.
 
 ## Libraries
 
 Mathlib, and modified copies of six libraries. Credit for them belongs to their authors. AI agents made the changes
-for this project, and the libraries' authors had no part in them. Each copy describes them in
-`CHANGES-hodge-atoms.md`.
+for this project. Each copy describes them in `CHANGES-hodge-atoms.md`.
 
 | Library | Original |
 | --- | --- |
